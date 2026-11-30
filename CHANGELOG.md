@@ -120,6 +120,9 @@
 
 # Changelog
 
+## [1.12.1] - 2026-11-30
+- Synchronize Analytics and existing service versions with the central candidate manifest.
+
 ## [1.5.2] - 2026-11-09 (F9 upstream WebSocket authentication status)
 
 - PATCH: enable ClientWebSocket CollectHttpResponseDetails and pass through the NotificationsHub upstream handshake HTTP 401/403 instead of misreporting expected anonymous denial as 502. Preserve HTTP 502 for real transport failure and existing authorized WebSocket proxy flow.

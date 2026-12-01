@@ -1,3 +1,7 @@
+## [1.12.3] - 2026-11-30
+
+- Selective Analytics foundation promotion: register the same staged route and Analytics 0.1.3; retain production-specific settings and actual master service version inventory. Authenticated staging Gateway acceptance and candidate CI pending.
+
 ## [1.11.1] - 2026-11-23 (DH-419 · CORS preflight caching)
 
 - PATCH: agrega SetPreflightMaxAge(TimeSpan.FromHours(1)) a la política CORS actual para reducir solicitudes OPTIONS repetitivas en clientes que continúan consumiendo el origen cruzado.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.159.1",
+  "ecosystemVersion": "1.160.1",
   "releaseId": "DH-20261201-DEPLOYMENT-SLO",
   "source": "DholeSystem/release-manifest.json",
   "services": [
@@ -98,19 +98,19 @@
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "1.159.1",
+      "version": "1.160.1",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "1.159.1",
+      "version": "1.160.1",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {
       "key": "analytics",
       "component": "DholeAnalyticsService",
-      "version": "0.8.1",
+      "version": "0.9.1",
       "repository": "CustomCodeCR/DholeAnalyticsService"
     }
   ]

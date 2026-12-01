@@ -1,3 +1,7 @@
+## [1.12.11] - 2026-12-01
+
+- Synchronize shared release metadata for the second hosted-build optimization wave; preserve existing runtime and deployment checks.
+
 ## [1.12.10] - 2026-12-01
 
 - Build the exact Gateway image on GitHub-hosted CI before acquiring the exclusive staging lease; verify image artifact integrity and preserve all SignalR and PostgreSQL readiness checks. Prevent cancellation during live deployment.

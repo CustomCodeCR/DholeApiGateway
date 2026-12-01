@@ -8,7 +8,7 @@
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "1.12.7",
+      "version": "1.12.8",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {

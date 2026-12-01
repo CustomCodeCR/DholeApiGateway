@@ -1,6 +1,6 @@
 ## [1.12.7] - 2026-12-01
 
-- Use persistent local base-image and BuildKit cache for automatic staging deployments with manual base refresh. Bound clone and build; preserve existing SignalR and API Manager checks. Record queue-inclusive 300s SLO and coordinate candidate component inventory.
+- Use persistent local base-image and BuildKit cache for automatic staging deployments with manual base refresh. Bound clone and build; preserve existing SignalR and API Manager checks. Record queue-inclusive 300s SLO and coordinate candidate component inventory with the newer Operations and Analytics releases (ecosystem 1.162.1).
 
 ## [1.12.6] - 2026-12-01
 

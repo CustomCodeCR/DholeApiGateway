@@ -3,8 +3,8 @@
   "ecosystem": "Dhole",
   "component": "DholeApiGateway",
   "version": "1.12.7",
-  "ecosystemVersion": "1.160.1",
-  "releaseId": "DH-20261201-DEPLOYMENT-SLO",
+  "ecosystemVersion": "1.162.1",
+  "releaseId": "DH-20261201-DEPLOYMENT-SLO-RECONCILE",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261201-DEPLOYMENT-SLO"
+  "businessReleaseId": "DH-20261201-DEPLOYMENT-SLO-RECONCILE"
 }

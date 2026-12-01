@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeApiGateway",
-  "version": "1.12.9",
-  "ecosystemVersion": "1.162.2",
-  "releaseId": "DH-20261201-DEPLOY-RUNNER-POOL",
+  "version": "1.12.10",
+  "ecosystemVersion": "1.162.3",
+  "releaseId": "DH-20261201-DEPLOY-HOSTED-BUILD",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261201-DEPLOY-RUNNER-POOL"
+  "businessReleaseId": "DH-20261201-DEPLOY-HOSTED-BUILD"
 }

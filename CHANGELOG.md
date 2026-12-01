@@ -1,4 +1,15 @@
+## [1.12.3] - 2026-11-30
+
+- Register Analytics 0.1.3 candidate with passing startup, migrations and authorization integration tests. Gateway CI and staging acceptance pending.
+
+## [1.12.2] - 2026-11-30
+
+- Synchronize Analytics 0.1.2, Auth 1.29.0 and verified develop component versions with the coordinated manifest. CI and staging pending.
+
 ## [1.11.1] - 2026-11-23 (DH-419 · CORS preflight caching)
+
+## [1.12.0] - 2026-11-30
+- Register Analytics foundation internal API route.
 
 - PATCH: agrega SetPreflightMaxAge(TimeSpan.FromHours(1)) a la política CORS actual para reducir solicitudes OPTIONS repetitivas en clientes que continúan consumiendo el origen cruzado.
 - Mantiene orígenes permitidos, credenciales, autenticación JWT, rutas REST, WebSocket/SignalR, controles de acceso y reintentos existentes; no cambia la exposición de endpoints.
@@ -116,6 +127,9 @@
 - Metadatos exclusivamente: no altera routing, SignalR, REST, permisos ni despliegue. La integración coordinada requiere CI, validación staging y autorización de producción.
 
 # Changelog
+
+## [1.12.1] - 2026-11-30
+- Synchronize Analytics and existing service versions with the central candidate manifest.
 
 ## [1.5.2] - 2026-11-09 (F9 upstream WebSocket authentication status)
 

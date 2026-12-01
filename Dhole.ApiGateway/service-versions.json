@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.158.0",
-  "releaseId": "DH-20261201-ANALYTICS-STAGING-PREVIEW",
+  "ecosystemVersion": "1.158.1",
+  "releaseId": "DH-20261201-ANALYTICS-MONITORING",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "1.12.4",
+      "version": "1.12.5",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
@@ -98,13 +98,13 @@
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "1.158.0",
+      "version": "1.158.1",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "1.158.0",
+      "version": "1.158.1",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {

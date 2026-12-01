@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.153.0",
-  "releaseId": "DH-20261130-ANALYTICS-FOUNDATION",
+  "ecosystemVersion": "1.158.0",
+  "releaseId": "DH-20261201-ANALYTICS-STAGING-PREVIEW",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "1.12.3",
+      "version": "1.12.4",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
       "key": "auth",
       "component": "DholeAuthService",
-      "version": "1.29.0",
+      "version": "1.31.0",
       "repository": "CustomCodeCR/DholeAuthService"
     },
     {
@@ -26,7 +26,7 @@
     {
       "key": "operations",
       "component": "DholeOperationsService",
-      "version": "0.44.4",
+      "version": "0.48.0",
       "repository": "CustomCodeCR/DholeOperationsService"
     },
     {
@@ -44,7 +44,7 @@
     {
       "key": "pricing",
       "component": "DholePricingService",
-      "version": "1.35.17",
+      "version": "1.35.19",
       "repository": "CustomCodeCR/DholePricingService"
     },
     {
@@ -86,7 +86,7 @@
     {
       "key": "storage",
       "component": "DholeStorageService",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "repository": "CustomCodeCR/DholeStorageService"
     },
     {
@@ -98,19 +98,19 @@
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "1.153.0",
+      "version": "1.158.0",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "1.153.0",
+      "version": "1.158.0",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {
       "key": "analytics",
       "component": "DholeAnalyticsService",
-      "version": "0.1.3",
+      "version": "0.7.0",
       "repository": "CustomCodeCR/DholeAnalyticsService"
     }
   ]

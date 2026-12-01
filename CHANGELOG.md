@@ -1,3 +1,7 @@
+## [1.12.5] - 2026-12-01
+
+- Register Analytics readiness at /api/health/analytics; forward the actual downstream status and version using the existing health proxy. Synchronize release inventory.
+
 ## [1.12.4] - 2026-12-01
 
 - Synchronize verified component inventory and Analytics staging preview versions. Existing protected Analytics proxy remains unchanged.

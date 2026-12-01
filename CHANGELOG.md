@@ -1,3 +1,7 @@
+## [1.12.12] - 2026-12-01
+
+- Selectively backport hosted exact Gateway image build, verified artifact download with retry and exclusive host lease; synchronize registry with candidate production versions. Preserve existing production diagnostics and master business baseline.
+
 ## [1.11.1] - 2026-11-23 (DH-419 · CORS preflight caching)
 
 - PATCH: agrega SetPreflightMaxAge(TimeSpan.FromHours(1)) a la política CORS actual para reducir solicitudes OPTIONS repetitivas en clientes que continúan consumiendo el origen cruzado.

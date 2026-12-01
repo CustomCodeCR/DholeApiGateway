@@ -1,3 +1,7 @@
+## [1.12.9] - 2026-12-01
+
+- Route staging/production jobs to dedicated runner labels, coordinate shared host deployment leases and remove per-deploy image pruning. Preserve health checks, migrations and realtime contracts. Synchronize release registry.
+
 ## [1.12.8] - 2026-12-01
 
 - Reconcile the deployment SLO candidate with the newer central manifest; advance beyond previously reserved 1.12.7, synchronize the component registry and preserve the staging workflow changes.

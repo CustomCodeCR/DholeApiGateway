@@ -1,116 +1,116 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.162.1",
-  "releaseId": "DH-20261201-DEPLOYMENT-SLO-RECONCILE",
+  "ecosystemVersion": "1.162.2",
+  "releaseId": "DH-20261201-DEPLOY-RUNNER-POOL",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "1.12.8",
+      "version": "1.12.9",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
       "key": "auth",
       "component": "DholeAuthService",
-      "version": "1.31.1",
+      "version": "1.31.2",
       "repository": "CustomCodeCR/DholeAuthService"
     },
     {
       "key": "crm",
       "component": "DholeCRMService",
-      "version": "1.47.1",
+      "version": "1.47.2",
       "repository": "CustomCodeCR/DholeCRMService"
     },
     {
       "key": "operations",
       "component": "DholeOperationsService",
-      "version": "0.49.1",
+      "version": "0.49.2",
       "repository": "CustomCodeCR/DholeOperationsService"
     },
     {
       "key": "config",
       "component": "DholeConfigService",
-      "version": "1.13.2",
+      "version": "1.13.3",
       "repository": "CustomCodeCR/DholeConfigService"
     },
     {
       "key": "auditlogs",
       "component": "DholeAuditLogsService",
-      "version": "1.6.1",
+      "version": "1.6.2",
       "repository": "CustomCodeCR/DholeAuditLogsService"
     },
     {
       "key": "pricing",
       "component": "DholePricingService",
-      "version": "1.35.20",
+      "version": "1.35.21",
       "repository": "CustomCodeCR/DholePricingService"
     },
     {
       "key": "dataExtraction",
       "component": "DholeDataExtractionService",
-      "version": "1.9.1",
+      "version": "1.9.2",
       "repository": "CustomCodeCR/DholeDataExtractionService"
     },
     {
       "key": "ai",
       "component": "DholeAIService",
-      "version": "1.9.1",
+      "version": "1.9.2",
       "repository": "CustomCodeCR/DholeAIService"
     },
     {
       "key": "agent",
       "component": "DholeAgentService",
-      "version": "1.6.1",
+      "version": "1.6.2",
       "repository": "CustomCodeCR/DholeAgentService"
     },
     {
       "key": "dynamics-connector",
       "component": "DholeDynamicsConnectorService",
-      "version": "1.5.1",
+      "version": "1.5.2",
       "repository": "CustomCodeCR/DholeDynamicsConnectorService"
     },
     {
       "key": "reports",
       "component": "DholeReportsService",
-      "version": "1.8.3",
+      "version": "1.8.4",
       "repository": "CustomCodeCR/DholeReportsService"
     },
     {
       "key": "notifications",
       "component": "DholeNotificationsService",
-      "version": "1.9.2",
+      "version": "1.9.3",
       "repository": "CustomCodeCR/DholeNotificationsService"
     },
     {
       "key": "storage",
       "component": "DholeStorageService",
-      "version": "1.7.1",
+      "version": "1.7.2",
       "repository": "CustomCodeCR/DholeStorageService"
     },
     {
       "key": "content",
       "component": "DholeContentService",
-      "version": "1.5.1",
+      "version": "1.5.2",
       "repository": "CustomCodeCR/DholeContentService"
     },
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "1.162.1",
+      "version": "1.162.2",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "1.162.1",
+      "version": "1.162.2",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {
       "key": "analytics",
       "component": "DholeAnalyticsService",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "repository": "CustomCodeCR/DholeAnalyticsService"
     }
   ]

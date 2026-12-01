@@ -44,31 +44,31 @@
     {
       "key": "pricing",
       "component": "DholePricingService",
-      "version": "1.35.17",
+      "version": "1.35.22",
       "repository": "CustomCodeCR/DholePricingService"
     },
     {
       "key": "dataExtraction",
       "component": "DholeDataExtractionService",
-      "version": "1.8.1",
+      "version": "1.9.4",
       "repository": "CustomCodeCR/DholeDataExtractionService"
     },
     {
       "key": "ai",
       "component": "DholeAIService",
-      "version": "1.8.1",
+      "version": "1.9.4",
       "repository": "CustomCodeCR/DholeAIService"
     },
     {
       "key": "agent",
       "component": "DholeAgentService",
-      "version": "1.2.2",
+      "version": "1.6.3",
       "repository": "CustomCodeCR/DholeAgentService"
     },
     {
       "key": "dynamics-connector",
       "component": "DholeDynamicsConnectorService",
-      "version": "1.4.1",
+      "version": "1.5.3",
       "repository": "CustomCodeCR/DholeDynamicsConnectorService"
     },
     {

@@ -1,3 +1,7 @@
+## [1.12.3] - 2026-11-30
+
+- Register Analytics 0.1.3 candidate with passing startup, migrations and authorization integration tests. Gateway CI and staging acceptance pending.
+
 ## [1.12.2] - 2026-11-30
 
 - Synchronize Analytics 0.1.2, Auth 1.29.0 and verified develop component versions with the coordinated manifest. CI and staging pending.

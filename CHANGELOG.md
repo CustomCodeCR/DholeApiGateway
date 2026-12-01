@@ -1,3 +1,7 @@
+## [1.12.7] - 2026-12-01
+
+- Use persistent local base-image and BuildKit cache for automatic staging deployments with manual base refresh. Bound clone and build; preserve existing SignalR and API Manager checks. Record queue-inclusive 300s SLO and coordinate candidate component inventory.
+
 ## [1.12.6] - 2026-12-01
 
 - Synchronize Analytics visual builder and verified component registry. Existing protected Analytics API and health routing unchanged.

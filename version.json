@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeApiGateway",
-  "version": "1.11.1",
-  "ecosystemVersion": "1.120.3",
-  "releaseId": "DH-20261123-CORS-PREFLIGHT-419",
-  "releaseStatus": "candidate-ci-and-staging-pending",
-  "businessReleaseId": "DH-20261123-CORS-PREFLIGHT-419"
+  "version": "1.12.3",
+  "ecosystemVersion": "1.153.0",
+  "releaseId": "DH-20261130-ANALYTICS-FOUNDATION",
+  "releaseStatus": "master-candidate-staging-auth-pending",
+  "businessReleaseId": "DH-20261130-ANALYTICS-FOUNDATION"
 }

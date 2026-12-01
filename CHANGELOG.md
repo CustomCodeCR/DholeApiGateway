@@ -1,3 +1,7 @@
+## [1.12.2] - 2026-11-30
+
+- Synchronize Analytics 0.1.2, Auth 1.29.0 and verified develop component versions with the coordinated manifest. CI and staging pending.
+
 ## [1.11.1] - 2026-11-23 (DH-419 · CORS preflight caching)
 
 ## [1.12.0] - 2026-11-30

@@ -98,7 +98,7 @@
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "1.162.0",
+      "version": "1.162.1",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {

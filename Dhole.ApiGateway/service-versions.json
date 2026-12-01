@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.162.2",
-  "releaseId": "DH-20261201-DEPLOY-RUNNER-POOL",
+  "ecosystemVersion": "1.162.3",
+  "releaseId": "DH-20261201-DEPLOY-HOSTED-BUILD",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "1.12.9",
+      "version": "1.12.10",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
@@ -56,7 +56,7 @@
     {
       "key": "ai",
       "component": "DholeAIService",
-      "version": "1.9.2",
+      "version": "1.9.3",
       "repository": "CustomCodeCR/DholeAIService"
     },
     {
@@ -98,13 +98,13 @@
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "1.162.2",
+      "version": "1.162.3",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "1.162.2",
+      "version": "1.162.3",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {

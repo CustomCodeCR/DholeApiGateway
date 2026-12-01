@@ -1,3 +1,7 @@
+## [1.12.10] - 2026-12-01
+
+- Build the exact Gateway image on GitHub-hosted CI before acquiring the exclusive staging lease; verify image artifact integrity and preserve all SignalR and PostgreSQL readiness checks. Prevent cancellation during live deployment.
+
 ## [1.12.9] - 2026-12-01
 
 - Route staging/production jobs to dedicated runner labels, coordinate shared host deployment leases and remove per-deploy image pruning. Preserve health checks, migrations and realtime contracts. Synchronize release registry.

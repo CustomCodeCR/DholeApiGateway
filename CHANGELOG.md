@@ -1,3 +1,7 @@
+## [1.12.6] - 2026-12-01
+
+- Synchronize Analytics visual builder and verified component registry. Existing protected Analytics API and health routing unchanged.
+
 ## [1.12.5] - 2026-12-01
 
 - Register Analytics readiness at /api/health/analytics; forward the actual downstream status and version using the existing health proxy. Synchronize release inventory.

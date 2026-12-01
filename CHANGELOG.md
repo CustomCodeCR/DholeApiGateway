@@ -1,3 +1,7 @@
+## [1.12.4] - 2026-12-01
+
+- Synchronize verified component inventory and Analytics staging preview versions. Existing protected Analytics proxy remains unchanged.
+
 ## [1.12.3] - 2026-11-30
 
 - Register Analytics 0.1.3 candidate with passing startup, migrations and authorization integration tests. Gateway CI and staging acceptance pending.

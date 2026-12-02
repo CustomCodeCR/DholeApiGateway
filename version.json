@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeApiGateway",
-  "version": "1.12.11",
-  "ecosystemVersion": "1.162.4",
-  "releaseId": "DH-20261201-DEPLOY-HOSTED-BUILD-WAVE2",
+  "version": "1.12.12",
+  "ecosystemVersion": "1.172.6",
+  "releaseId": "DH-20261202-OPERATIONS-REALTIME-414",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261201-DEPLOY-HOSTED-BUILD-WAVE2"
+  "businessReleaseId": "DH-20261202-OPERATIONS-REALTIME-414"
 }

@@ -159,11 +159,13 @@ public sealed class GatewayProxyMiddleware(
     )
     {
         var targetUri = BuildWebSocketTargetUri(context, route);
+        // Do not log short-lived tickets or legacy bearer credentials.
+        var safeTarget = targetUri.GetLeftPart(UriPartial.Path);
 
         logger.LogInformation(
             "Gateway forwarding WebSocket {Path} to {TargetUri}",
             context.Request.Path,
-            targetUri
+            safeTarget
         );
 
         using var upstream = new ClientWebSocket();
@@ -187,7 +189,7 @@ public sealed class GatewayProxyMiddleware(
         {
             logger.LogWarning(
                 "Gateway WebSocket connection to {TargetUri} timed out",
-                targetUri
+                safeTarget
             );
 
             if (!context.Response.HasStarted)
@@ -206,7 +208,7 @@ public sealed class GatewayProxyMiddleware(
 
             return;
         }
-        catch (WebSocketException exception)
+        catch (WebSocketException)
         {
             // A downstream authenticated Hub must return 401/403 to anonymous
             // upgrades. These are expected authorization responses, not
@@ -230,9 +232,9 @@ public sealed class GatewayProxyMiddleware(
             }
 
             logger.LogError(
-                exception,
-                "Gateway could not establish WebSocket connection to {TargetUri}",
-                targetUri
+                "Gateway could not establish WebSocket connection to {TargetUri}; upstream status {StatusCode}",
+                safeTarget,
+                responseStatus
             );
 
             if (!context.Response.HasStarted)

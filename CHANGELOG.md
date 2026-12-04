@@ -1,3 +1,7 @@
+## [1.15.2] - 2026-12-04 · DH-20261204-MONITORING-PANGOLIN-1953
+
+- PATCH: independently probe ERP and Pangolin public web endpoints using environment-bound origins; retain Galago version checks and fail closed for missing origins. CI/staging pending.
+
 ## [1.15.1] - 2026-12-04 · DH-20261204-UNIFIED-MONITORING-1950
 
 - PATCH: reconcile monitoring registry with the incremented coordinated release manifest; retain authenticated snapshot and subscription implementation.

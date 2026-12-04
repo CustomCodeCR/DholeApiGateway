@@ -1,3 +1,7 @@
+## [1.13.2] - 2026-12-04
+
+- PATCH: register Courier API and readiness using the internal Compose service DNS even when COURIER_HTTP_URL is unset or blank; retain validated explicit origin override, JWT and path forwarding. Permit the exact Courier production browser origin. Add regression coverage and staging route smoke checks. CI/staging pending.
+
 ## [1.13.1] - 2026-12-04
 
 - Reconcile Gateway version registry with coordinated Courier realtime candidate; preserve routing. CI/staging pending.

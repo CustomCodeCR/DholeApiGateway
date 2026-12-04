@@ -1,3 +1,7 @@
+## [1.15.1] - 2026-12-04 · DH-20261204-UNIFIED-MONITORING-1950
+
+- Promote staged unified monitoring snapshot and subscription endpoints, retaining production service registry baselines and Galago 0.7.1. Production validation pending.
+
 ## [1.14.0] - 2026-12-04 · DH-20261204-GALAGO-MONITORING-1930
 
 - MINOR: monitor GalagoWeb page and version, plus independent Courier worker readiness, preserving production routes. Staging passed; master CI pending.

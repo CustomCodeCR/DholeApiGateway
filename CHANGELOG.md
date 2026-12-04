@@ -1,3 +1,7 @@
+## [1.14.0] - 2026-12-04 · DH-20261204-GALAGO-MONITORING-1930
+
+- MINOR: monitor GalagoWeb page and version, plus independent Courier worker readiness, preserving production routes. Staging passed; master CI pending.
+
 ## [1.13.2] - 2026-12-04
 
 - Promote staged Courier REST routing, readiness and exact browser origin without unrelated develop changes.

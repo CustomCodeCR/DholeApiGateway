@@ -159,6 +159,16 @@ jobs:
           docker compose --env-file "$DHOLE_ENV_FILE" -f "$COMPOSE_FILE" -f "$COMPOSE_OVERRIDE" -p "$COMPOSE_PROJECT" up -d --no-deps --force-recreate --pull never api-gateway
           docker compose --env-file "$DHOLE_ENV_FILE" -f "$COMPOSE_FILE" -f "$COMPOSE_OVERRIDE" -p "$COMPOSE_PROJECT" ps api-gateway
 
+      - name: Verify Courier readiness and protected routes through Gateway
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 5 --max-time 10 http://127.0.0.1:18080/api/health/courier > /dev/null
+          for path in '/api/courier/miami-lockers?page=1' '/api/courier/miami-lockers/sequence' '/api/courier/miami-lockers/hacienda/lookup'; do
+            code="$(curl --silent --show-error --max-time 15 -o /dev/null -w '%{http_code}' "http://127.0.0.1:18080$path")"
+            test "$code" = 401 || { echo "::error::Courier Gateway route $path returned $code instead of 401"; exit 1; }
+          done
+
       - name: Verify F9 HTTPS smoke probe unit tests
         shell: bash
         run: |

@@ -352,6 +352,21 @@ static object CreateGatewayHealthResponse() =>
 
 app.MapGet("/health", () => Results.Ok(CreateGatewayHealthResponse())).AllowAnonymous();
 
+// Only monitoring operators may read the sanitized host observer snapshot.
+app.MapGet("/api/monitoring/status", async Task<IResult> (HttpContext context, IConfiguration config, CancellationToken ct) =>
+{
+    if (!MonitoringSnapshot.CanRead(context.User))
+        return Results.Forbid();
+    context.Response.Headers["Cache-Control"] = "no-store, no-cache";
+    var snapshot = await MonitoringSnapshot.ReadAsync(
+        config["DHOLE_MONITOR_SNAPSHOT_PATH"] ?? "/run/dhole-monitoring/status.json",
+        config["DHOLE_MONITOR_ENVIRONMENT"] ?? "dhole",
+        DateTimeOffset.UtcNow, ct);
+    return snapshot is null
+        ? Results.Json(new { code = "Monitoring.ObserverUnavailable" }, statusCode: 503)
+        : Results.Content(snapshot, "application/json");
+}).RequireAuthorization();
+
 // The registry contains declared versions. Health may supply the live version.
 app.MapGet("/api/system/versions", (IWebHostEnvironment environment) =>
 {

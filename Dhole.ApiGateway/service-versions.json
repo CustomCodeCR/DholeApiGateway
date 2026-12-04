@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.193.0",
-  "releaseId": "DH-20261204-GALAGO-MONITORING-1930",
+  "ecosystemVersion": "1.194.0",
+  "releaseId": "DH-20261204-UNIFIED-MONITORING-1940",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
@@ -98,13 +98,13 @@
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "1.193.0",
+      "version": "1.194.0",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "1.193.0",
+      "version": "1.194.0",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {

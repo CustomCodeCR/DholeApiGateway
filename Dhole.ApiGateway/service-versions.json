@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.195.0",
-  "releaseId": "DH-20261204-UNIFIED-MONITORING-1950",
+  "ecosystemVersion": "1.195.3",
+  "releaseId": "DH-20261204-MONITORING-PANGOLIN-1953",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "1.15.1",
+      "version": "1.15.2",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
       "key": "auth",
       "component": "DholeAuthService",
-      "version": "1.35.1",
+      "version": "1.35.2",
       "repository": "CustomCodeCR/DholeAuthService"
     },
     {
@@ -44,7 +44,7 @@
     {
       "key": "pricing",
       "component": "DholePricingService",
-      "version": "1.35.37",
+      "version": "1.35.38",
       "repository": "CustomCodeCR/DholePricingService"
     },
     {
@@ -98,13 +98,13 @@
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "1.195.0",
+      "version": "1.195.3",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "1.195.0",
+      "version": "1.195.3",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {

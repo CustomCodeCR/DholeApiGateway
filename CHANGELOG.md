@@ -1,3 +1,7 @@
+## [1.13.1] - 2026-12-04
+
+- Reconcile Gateway version registry with coordinated Courier realtime candidate; preserve routing. CI/staging pending.
+
 ## [1.13.0] - 2026-12-04
 
 - Register Courier REST upstream, health and explicit browser origin; candidate pending staging.

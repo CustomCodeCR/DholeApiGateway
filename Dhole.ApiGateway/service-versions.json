@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.189.0",
-  "releaseId": "DH-20261204-GALAGO-COURIER-GATEWAY",
+  "ecosystemVersion": "1.190.0",
+  "releaseId": "DH-20261204-COURIER-REALTIME-1900",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
@@ -26,7 +26,7 @@
     {
       "key": "operations",
       "component": "DholeOperationsService",
-      "version": "0.52.1",
+      "version": "0.55.2",
       "repository": "CustomCodeCR/DholeOperationsService"
     },
     {
@@ -44,7 +44,7 @@
     {
       "key": "pricing",
       "component": "DholePricingService",
-      "version": "1.35.25",
+      "version": "1.35.37",
       "repository": "CustomCodeCR/DholePricingService"
     },
     {
@@ -80,7 +80,7 @@
     {
       "key": "notifications",
       "component": "DholeNotificationsService",
-      "version": "1.9.4",
+      "version": "1.10.0",
       "repository": "CustomCodeCR/DholeNotificationsService"
     },
     {
@@ -98,13 +98,13 @@
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "1.189.0",
+      "version": "1.190.0",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "1.189.0",
+      "version": "1.190.0",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {
@@ -116,7 +116,7 @@
     {
       "key": "courier",
       "component": "GalagoCourierService",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "repository": "CustomCodeCR/GalagoCourierService"
     }
   ]

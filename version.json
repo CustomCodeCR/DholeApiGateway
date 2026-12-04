@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeApiGateway",
-  "version": "1.13.2",
-  "ecosystemVersion": "1.191.1",
-  "releaseId": "DH-20261204-COURIER-GATEWAY-404-1911",
+  "version": "1.15.1",
+  "ecosystemVersion": "1.195.0",
+  "releaseId": "DH-20261204-UNIFIED-MONITORING-1950",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261204-COURIER-GATEWAY-404-1911"
+  "businessReleaseId": "DH-20261204-UNIFIED-MONITORING-1950"
 }

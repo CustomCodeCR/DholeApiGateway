@@ -11,7 +11,7 @@ public static class WebHealthProbe
             return null;
         var bytes = new byte[4097];
         await using var stream = await content.ReadAsStreamAsync(ct);
-        var length = await stream.ReadAtLeastAsync(bytes.AsMemory(), bytes.Length, throwIfEndOfStream: false, cancellationToken: ct);
+        var length = await stream.ReadAtLeastAsync(bytes.AsMemory(), bytes.Length, false, ct);
         if (length > 4096) return null;
         try
         {

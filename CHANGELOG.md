@@ -1,3 +1,11 @@
+## [1.15.1] - 2026-12-04 · DH-20261204-UNIFIED-MONITORING-1950
+
+- PATCH: reconcile monitoring registry with the incremented coordinated release manifest; retain authenticated snapshot and subscription implementation.
+
+## [1.15.0] - 2026-12-04 · DH-20261204-UNIFIED-MONITORING-1950
+
+- MINOR: authenticated, scope-gated, freshness-checked host monitoring snapshot; preserve existing REST health aliases and SignalR. Registered Auth 1.35.1 and Galago 0.7.1 concurrent releases. CI/staging pending.
+
 ## [1.14.0] - 2026-12-04 · DH-20261204-GALAGO-MONITORING-1930
 
 - MINOR: probe GalagoWeb page and version JSON, and monitor Courier workers independently through a configured environment-specific origin, reject invalid HTTP 200 responses and redirects, and expose registered Galago component versions. CI/staging pending.

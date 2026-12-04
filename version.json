@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeApiGateway",
-  "version": "1.14.0",
-  "ecosystemVersion": "1.193.0",
-  "releaseId": "DH-20261204-GALAGO-MONITORING-1930",
+  "version": "1.15.1",
+  "ecosystemVersion": "1.195.0",
+  "releaseId": "DH-20261204-UNIFIED-MONITORING-1950",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261204-GALAGO-MONITORING-1930"
+  "businessReleaseId": "DH-20261204-UNIFIED-MONITORING-1950"
 }

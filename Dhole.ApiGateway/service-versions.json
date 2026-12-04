@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.191.1",
-  "releaseId": "DH-20261204-COURIER-GATEWAY-404-1911",
+  "ecosystemVersion": "1.193.0",
+  "releaseId": "DH-20261204-GALAGO-MONITORING-1930",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "1.13.2",
+      "version": "1.14.0",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
@@ -98,13 +98,13 @@
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "1.191.1",
+      "version": "1.193.0",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "1.191.1",
+      "version": "1.193.0",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {
@@ -116,7 +116,19 @@
     {
       "key": "courier",
       "component": "GalagoCourierService",
-      "version": "0.4.0",
+      "version": "0.6.0",
+      "repository": "CustomCodeCR/GalagoCourierService"
+    },
+    {
+      "key": "galago-web",
+      "component": "GalagoWeb",
+      "version": "0.6.2",
+      "repository": "CustomCodeCR/GalagoWeb"
+    },
+    {
+      "key": "courier-workers",
+      "component": "GalagoCourierWorkers",
+      "version": "0.6.0",
       "repository": "CustomCodeCR/GalagoCourierService"
     }
   ]

@@ -104,6 +104,20 @@ if (!string.IsNullOrWhiteSpace(courierHttpUrl))
         ["Gateway:HealthChecks:courier"]=courierHttpUrl
     });
 }
+// Explicit environment-specific origin. Never infer a staging website from production CORS defaults.
+var galagoWebOrigin = builder.Configuration["COURIER_WEB_MONITOR_ORIGIN"]?.Trim();
+if (Uri.TryCreate(galagoWebOrigin, UriKind.Absolute, out var galagoWebUri) &&
+    galagoWebUri.Scheme is "http" or "https" &&
+    string.IsNullOrEmpty(galagoWebUri.UserInfo) &&
+    string.IsNullOrEmpty(galagoWebUri.Query) &&
+    string.IsNullOrEmpty(galagoWebUri.Fragment) &&
+    galagoWebUri.AbsolutePath == "/")
+{
+    builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
+    {
+        ["Gateway:HealthChecks:galago-web"] = galagoWebUri.GetLeftPart(UriPartial.Authority)
+    });
+}
 const string CorsPolicyName = "DholeWebCors";
 
 builder.Services.AddCustomCodeApiWithSwagger(title: "Dhole Api Gateway", version: "v1");
@@ -364,6 +378,7 @@ app.MapGet(
                 return;
             }
 
+            var isGalagoWeb = service.Equals("galago-web", StringComparison.OrdinalIgnoreCase);
             var options = gatewayOptions.Value;
             var destination = options.HealthChecks.FirstOrDefault(item =>
                 item.Key.Equals(service, StringComparison.OrdinalIgnoreCase)
@@ -371,11 +386,11 @@ app.MapGet(
 
             if (string.IsNullOrWhiteSpace(destination.Key) || string.IsNullOrWhiteSpace(destination.Value))
             {
-                context.Response.StatusCode = StatusCodes.Status404NotFound;
+                context.Response.StatusCode = isGalagoWeb ? 424 : StatusCodes.Status404NotFound;
                 await context.Response.WriteAsJsonAsync(
                     new
                     {
-                        code = "Gateway.HealthServiceNotFound",
+                        code = isGalagoWeb ? "Gateway.WebMonitorNotConfigured" : "Gateway.HealthServiceNotFound",
                         message = $"No existe un health check configurado para '{service}'.",
                         traceId = context.TraceIdentifier,
                     }
@@ -385,7 +400,7 @@ app.MapGet(
 
             // CRM and Operations have dedicated dependency-readiness endpoints.
             // Operations /ready verifies both PostgreSQL and Redis, unlike /health.
-            var healthPath = service.Equals("crm", StringComparison.OrdinalIgnoreCase)
+            var healthPath = isGalagoWeb ? "/version.json" : service.Equals("crm", StringComparison.OrdinalIgnoreCase)
                 ? "/health/ready"
                 : (service.Equals("operations", StringComparison.OrdinalIgnoreCase) || service.Equals("courier", StringComparison.OrdinalIgnoreCase))
                     ? "/ready"
@@ -397,14 +412,46 @@ app.MapGet(
 
             try
             {
-                var client = httpClientFactory.CreateClient("gateway");
+                var client = httpClientFactory.CreateClient(isGalagoWeb ? "third-party-upstream" : "gateway");
                 using var request = new HttpRequestMessage(HttpMethod.Get, healthUrl);
+                if (isGalagoWeb)
+                    request.Headers.CacheControl = new System.Net.Http.Headers.CacheControlHeaderValue { NoCache = true, NoStore = true };
                 using var response = await client.SendAsync(
                     request,
                     HttpCompletionOption.ResponseHeadersRead,
                     timeout.Token
                 );
 
+                if (isGalagoWeb && response.IsSuccessStatusCode)
+                {
+                    // A CDN error page or SPA fallback with HTTP 200 is not a healthy web deployment.
+                    var webVersion = await WebHealthProbe.ReadVersionAsync(response.Content, timeout.Token);
+                    if (webVersion is null)
+                    {
+                        context.Response.StatusCode = StatusCodes.Status502BadGateway;
+                        await context.Response.WriteAsJsonAsync(new { code = "Gateway.InvalidWebVersion" });
+                        return;
+                    }
+                    using var pageRequest = new HttpRequestMessage(HttpMethod.Get, destination.Value.TrimEnd('/') + "/");
+                    pageRequest.Headers.CacheControl = new System.Net.Http.Headers.CacheControlHeaderValue { NoCache = true, NoStore = true };
+                    using var pageResponse = await client.SendAsync(pageRequest, HttpCompletionOption.ResponseHeadersRead, timeout.Token);
+                    if (!pageResponse.IsSuccessStatusCode || pageResponse.Content.Headers.ContentType?.MediaType != "text/html")
+                    {
+                        context.Response.StatusCode = StatusCodes.Status502BadGateway;
+                        await context.Response.WriteAsJsonAsync(new { code = "Gateway.WebPageUnavailable" });
+                        return;
+                    }
+                    context.Response.Headers["Cache-Control"] = "no-store, no-cache";
+                    await context.Response.WriteAsJsonAsync(new { service = "GalagoWeb", status = "Healthy", version = webVersion });
+                    return;
+                }
+                if (isGalagoWeb)
+                {
+                    // Do not forward upstream HTML, redirects or cookies.
+                    context.Response.StatusCode = (int)response.StatusCode >= 400 && (int)response.StatusCode != 424 ? (int)response.StatusCode : StatusCodes.Status502BadGateway;
+                    await context.Response.WriteAsJsonAsync(new { code = "Gateway.WebUnavailable", upstreamStatus = (int)response.StatusCode });
+                    return;
+                }
                 context.Response.StatusCode = (int)response.StatusCode;
                 context.Response.ContentType =
                     response.Content.Headers.ContentType?.ToString() ?? "application/json";

@@ -1,6 +1,6 @@
 ## [1.14.0] - 2026-12-04 · DH-20261204-GALAGO-MONITORING-1930
 
-- MINOR: probe GalagoWeb version JSON through a configured environment-specific origin, reject invalid HTTP 200 responses and redirects, and expose registered Galago component versions. CI/staging pending.
+- MINOR: probe GalagoWeb page and version JSON, and monitor Courier workers independently through a configured environment-specific origin, reject invalid HTTP 200 responses and redirects, and expose registered Galago component versions. CI/staging pending.
 
 ## [1.13.2] - 2026-12-04
 

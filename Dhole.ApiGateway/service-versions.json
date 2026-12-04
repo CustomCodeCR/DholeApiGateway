@@ -116,7 +116,7 @@
     {
       "key": "courier",
       "component": "GalagoCourierService",
-      "version": "0.5.1",
+      "version": "0.6.0",
       "repository": "CustomCodeCR/GalagoCourierService"
     },
     {
@@ -124,6 +124,12 @@
       "component": "GalagoWeb",
       "version": "0.6.2",
       "repository": "CustomCodeCR/GalagoWeb"
+    },
+    {
+      "key": "courier-workers",
+      "component": "GalagoCourierWorkers",
+      "version": "0.6.0",
+      "repository": "CustomCodeCR/GalagoCourierService"
     }
   ]
 }

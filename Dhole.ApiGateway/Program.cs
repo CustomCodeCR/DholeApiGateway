@@ -425,24 +425,20 @@ app.MapGet(
                 if (isGalagoWeb && response.IsSuccessStatusCode)
                 {
                     // A CDN error page or SPA fallback with HTTP 200 is not a healthy web deployment.
-                    string? webVersion = null;
-                    try
-                    {
-                        if (response.Content.Headers.ContentType?.MediaType == "application/json")
-                        {
-                            await response.Content.LoadIntoBufferAsync(4096, timeout.Token);
-                            using var document = System.Text.Json.JsonDocument.Parse(await response.Content.ReadAsStringAsync(timeout.Token));
-                            if (document.RootElement.ValueKind == System.Text.Json.JsonValueKind.Object &&
-                                document.RootElement.TryGetProperty("version", out var versionElement) &&
-                                versionElement.ValueKind == System.Text.Json.JsonValueKind.String)
-                                webVersion = versionElement.GetString();
-                        }
-                    }
-                    catch (System.Text.Json.JsonException) { }
-                    if (webVersion is null || !System.Text.RegularExpressions.Regex.IsMatch(webVersion, @"^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$"))
+                    var webVersion = await WebHealthProbe.ReadVersionAsync(response.Content, timeout.Token);
+                    if (webVersion is null)
                     {
                         context.Response.StatusCode = StatusCodes.Status502BadGateway;
                         await context.Response.WriteAsJsonAsync(new { code = "Gateway.InvalidWebVersion" });
+                        return;
+                    }
+                    using var pageRequest = new HttpRequestMessage(HttpMethod.Get, destination.Value.TrimEnd('/') + "/");
+                    pageRequest.Headers.CacheControl = new System.Net.Http.Headers.CacheControlHeaderValue { NoCache = true, NoStore = true };
+                    using var pageResponse = await client.SendAsync(pageRequest, HttpCompletionOption.ResponseHeadersRead, timeout.Token);
+                    if (!pageResponse.IsSuccessStatusCode || pageResponse.Content.Headers.ContentType?.MediaType != "text/html")
+                    {
+                        context.Response.StatusCode = StatusCodes.Status502BadGateway;
+                        await context.Response.WriteAsJsonAsync(new { code = "Gateway.WebPageUnavailable" });
                         return;
                     }
                     context.Response.Headers["Cache-Control"] = "no-store, no-cache";
@@ -452,7 +448,7 @@ app.MapGet(
                 if (isGalagoWeb)
                 {
                     // Do not forward upstream HTML, redirects or cookies.
-                    context.Response.StatusCode = (int)response.StatusCode >= 400 ? (int)response.StatusCode : StatusCodes.Status502BadGateway;
+                    context.Response.StatusCode = (int)response.StatusCode >= 400 && (int)response.StatusCode != 424 ? (int)response.StatusCode : StatusCodes.Status502BadGateway;
                     await context.Response.WriteAsJsonAsync(new { code = "Gateway.WebUnavailable", upstreamStatus = (int)response.StatusCode });
                     return;
                 }

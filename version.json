@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeApiGateway",
-  "version": "1.13.0",
-  "ecosystemVersion": "1.189.0",
-  "releaseId": "DH-20261204-GALAGO-COURIER-GATEWAY",
+  "version": "1.13.1",
+  "ecosystemVersion": "1.190.0",
+  "releaseId": "DH-20261204-COURIER-REALTIME-1900",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261204-GALAGO-COURIER-GATEWAY"
+  "businessReleaseId": "DH-20261204-COURIER-REALTIME-1900"
 }

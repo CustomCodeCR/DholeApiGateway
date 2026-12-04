@@ -1,3 +1,7 @@
+## [1.15.4] - 2026-12-04 · DH-20261204-OBSERVER-EVIDENCE-1955
+
+- PATCH: coordinated version metadata for pinned observer staging evidence; no functional application changes.
+
 ## [1.15.3] - 2026-12-04 · DH-20261204-OBSERVER-INDEPENDENT-1954
 
 - PATCH: coordinated version metadata for the independent Dhole observer installation; no functional application changes.

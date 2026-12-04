@@ -294,6 +294,7 @@ builder.Services.AddRateLimiter(options =>
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
 });
 
+builder.Services.AddSingleton<MonitoringSubscriptions>();
 var app = builder.Build();
 
 app.UseCustomCodeApi();
@@ -365,6 +366,35 @@ app.MapGet("/api/monitoring/status", async Task<IResult> (HttpContext context, I
     return snapshot is null
         ? Results.Json(new { code = "Monitoring.ObserverUnavailable" }, statusCode: 503)
         : Results.Content(snapshot, "application/json");
+}).RequireAuthorization();
+
+app.MapGet("/api/monitoring/subscriptions/me", async Task<IResult> (HttpContext context, MonitoringSubscriptions subscriptions, CancellationToken ct) =>
+{
+    if (!MonitoringSnapshot.CanRead(context.User) || MonitoringSubscriptions.UserId(context.User) is not { } userId)
+        return Results.Forbid();
+    try
+    {
+        context.Response.Headers["Cache-Control"] = "no-store";
+        return Results.Ok(new { enabled = await subscriptions.IsSubscribedAsync(userId, ct) });
+    }
+    catch (StackExchange.Redis.RedisException)
+    {
+        return Results.Json(new { code = "Monitoring.SubscriptionUnavailable" }, statusCode: 503);
+    }
+}).RequireAuthorization();
+app.MapPut("/api/monitoring/subscriptions/me", async Task<IResult> (MonitoringSubscriptionRequest request, HttpContext context, MonitoringSubscriptions subscriptions, CancellationToken ct) =>
+{
+    if (!MonitoringSnapshot.CanRead(context.User) || MonitoringSubscriptions.UserId(context.User) is not { } userId)
+        return Results.Forbid();
+    try
+    {
+        await subscriptions.SetAsync(userId, request.Enabled, ct);
+        return Results.Ok(new { enabled = request.Enabled });
+    }
+    catch (StackExchange.Redis.RedisException)
+    {
+        return Results.Json(new { code = "Monitoring.SubscriptionUnavailable" }, statusCode: 503);
+    }
 }).RequireAuthorization();
 
 // The registry contains declared versions. Health may supply the live version.

@@ -16,6 +16,7 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.8" />
     <PackageReference Include="CustomCodeFramework.Api" Version="0.2.0" />
     <PackageReference Include="CustomCodeFramework.Auth" Version="0.2.0" />
+    <PackageReference Include="CustomCodeFramework.Redis" Version="0.2.0" />
   </ItemGroup>
 
 </Project>

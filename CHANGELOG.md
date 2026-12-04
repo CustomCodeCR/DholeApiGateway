@@ -1,3 +1,7 @@
+## [1.13.2] - 2026-12-04
+
+- Promote staged Courier REST routing, readiness and exact browser origin without unrelated develop changes.
+
 ## [1.12.12] - 2026-12-01
 
 - Selectively backport hosted exact Gateway image build, verified artifact download with retry and exclusive host lease; synchronize registry with candidate production versions. Preserve existing production diagnostics and master business baseline.

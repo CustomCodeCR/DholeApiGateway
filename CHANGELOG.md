@@ -1,3 +1,7 @@
+## [1.15.3] - 2026-12-04 · DH-20261204-OBSERVER-INDEPENDENT-1954
+
+- PATCH: coordinated version metadata for the independent Dhole observer installation; no functional application changes.
+
 ## [1.15.2] - 2026-12-04 · DH-20261204-MONITORING-PANGOLIN-1953
 
 - PATCH: independently probe ERP and Pangolin public web endpoints using environment-bound origins; retain Galago version checks and fail closed for missing origins. CI/staging pending.

@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeApiGateway",
-  "version": "1.15.2",
-  "ecosystemVersion": "1.195.3",
-  "releaseId": "DH-20261204-MONITORING-PANGOLIN-1953",
+  "version": "1.15.3",
+  "ecosystemVersion": "1.195.4",
+  "releaseId": "DH-20261204-OBSERVER-INDEPENDENT-1954",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261204-MONITORING-PANGOLIN-1953"
+  "businessReleaseId": "DH-20261204-OBSERVER-INDEPENDENT-1954"
 }

@@ -3,8 +3,8 @@
   "ecosystem": "Dhole",
   "component": "DholeApiGateway",
   "version": "1.15.0",
-  "ecosystemVersion": "1.194.0",
-  "releaseId": "DH-20261204-UNIFIED-MONITORING-1940",
+  "ecosystemVersion": "1.195.0",
+  "releaseId": "DH-20261204-UNIFIED-MONITORING-1950",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261204-UNIFIED-MONITORING-1940"
+  "businessReleaseId": "DH-20261204-UNIFIED-MONITORING-1950"
 }

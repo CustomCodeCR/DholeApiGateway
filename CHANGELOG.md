@@ -1,6 +1,6 @@
-## [1.15.0] - 2026-12-04 · DH-20261204-UNIFIED-MONITORING-1940
+## [1.15.0] - 2026-12-04 · DH-20261204-UNIFIED-MONITORING-1950
 
-- MINOR: authenticated, scope-gated, freshness-checked host monitoring snapshot; preserve existing REST health aliases and SignalR. CI/staging pending.
+- MINOR: authenticated, scope-gated, freshness-checked host monitoring snapshot; preserve existing REST health aliases and SignalR. Registered Auth 1.35.1 and Galago 0.7.1 concurrent releases. CI/staging pending.
 
 ## [1.14.0] - 2026-12-04 · DH-20261204-GALAGO-MONITORING-1930
 

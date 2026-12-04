@@ -85,6 +85,25 @@ if (!string.IsNullOrWhiteSpace(operationsHttpUrl))
     );
 }
 
+var courierHttpUrl = builder.Configuration["COURIER_HTTP_URL"]?.Trim().TrimEnd('/');
+if (!string.IsNullOrWhiteSpace(courierHttpUrl))
+{
+    if (!Uri.TryCreate(courierHttpUrl, UriKind.Absolute, out var courierUri) ||
+        courierUri.Scheme is not ("http" or "https") || !string.IsNullOrEmpty(courierUri.UserInfo) ||
+        !string.IsNullOrEmpty(courierUri.Query) || !string.IsNullOrEmpty(courierUri.Fragment) || courierUri.AbsolutePath != "/")
+        throw new InvalidOperationException("COURIER_HTTP_URL must be an HTTP(S) origin.");
+    var sections = builder.Configuration.GetSection("Gateway:Routes").GetChildren().ToArray();
+    var existing = sections.FirstOrDefault(x => string.Equals(x["Prefix"], "/api/courier", StringComparison.OrdinalIgnoreCase));
+    var index = existing?.Key ?? (sections.Select(x => int.TryParse(x.Key,out var i)?i:-1).DefaultIfEmpty(-1).Max()+1).ToString();
+    builder.Configuration.AddInMemoryCollection(new Dictionary<string,string?>
+    {
+        [$"Gateway:Routes:{index}:Prefix"]="/api/courier",
+        [$"Gateway:Routes:{index}:Destination"]=courierHttpUrl,
+        [$"Gateway:Routes:{index}:StripPrefix"]="false",
+        [$"Gateway:Routes:{index}:TimeoutSeconds"]="120",
+        ["Gateway:HealthChecks:courier"]=courierHttpUrl
+    });
+}
 const string CorsPolicyName = "DholeWebCors";
 
 builder.Services.AddCustomCodeApiWithSwagger(title: "Dhole Api Gateway", version: "v1");
@@ -156,6 +175,9 @@ builder.Services.AddCors(options =>
 
             AddEnvironmentOrigin(allowedOrigins, builder.Configuration["DHOLE_WEB_HOST"]);
             AddEnvironmentOrigin(allowedOrigins, builder.Configuration["VITE_FRONTEND_DOMAIN"]);
+            var courierOrigin = builder.Configuration["COURIER_WEB_ORIGIN"];
+            if (Uri.TryCreate(courierOrigin, UriKind.Absolute, out var parsedCourierOrigin) && parsedCourierOrigin.Scheme is "https" or "http")
+                allowedOrigins.Add(parsedCourierOrigin.GetLeftPart(UriPartial.Authority));
 
             if (builder.Environment.IsDevelopment())
             {
@@ -365,7 +387,7 @@ app.MapGet(
             // Operations /ready verifies both PostgreSQL and Redis, unlike /health.
             var healthPath = service.Equals("crm", StringComparison.OrdinalIgnoreCase)
                 ? "/health/ready"
-                : service.Equals("operations", StringComparison.OrdinalIgnoreCase)
+                : (service.Equals("operations", StringComparison.OrdinalIgnoreCase) || service.Equals("courier", StringComparison.OrdinalIgnoreCase))
                     ? "/ready"
                     : "/health";
             var healthUrl = $"{destination.Value.TrimEnd('/')}{healthPath}";

@@ -1,3 +1,7 @@
+## [1.13.0] - 2026-12-04
+
+- Register Courier REST upstream, health and explicit browser origin; candidate pending staging.
+
 ## [1.12.12] - 2026-12-02
 
 - PATCH: omit WebSocket query strings and connection exception text from gateway transport logs to prevent logging tickets or legacy bearer JWTs. Existing proxy routes and response handling remain unchanged. CI/staging pending.

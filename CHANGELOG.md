@@ -1,3 +1,7 @@
+## [1.15.5] - 2026-12-06
+
+- PATCH: register Integrations API readiness and API/worker versions without exposing webhook routes.
+
 ## [1.15.4] - 2026-12-04 · DH-20261204-OBSERVER-EVIDENCE-1955
 
 - PATCH: coordinated version metadata for pinned observer staging evidence; no functional application changes.

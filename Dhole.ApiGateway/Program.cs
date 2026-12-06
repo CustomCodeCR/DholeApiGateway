@@ -103,6 +103,11 @@ if (!string.IsNullOrWhiteSpace(courierHttpUrl))
         ["Gateway:HealthChecks:courier"]=courierHttpUrl
     });
 }
+// Monitoring only: do not expose webhook routes until the authentication contract is approved.
+builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
+{
+    ["Gateway:HealthChecks:integrations"] = "http://integrations-api:8080"
+});
 // Explicit environment-specific origin. Never infer a staging website from production CORS defaults.
 var galagoWebOrigin = builder.Configuration["COURIER_WEB_MONITOR_ORIGIN"]?.Trim();
 if (Uri.TryCreate(galagoWebOrigin, UriKind.Absolute, out var galagoWebUri) &&
@@ -468,7 +473,7 @@ app.MapGet(
             // Operations /ready verifies PostgreSQL and Redis.
             var healthPath = isPangolinWeb ? "/" : (isGalagoWeb || isErpWeb) ? "/version.json" : service.Equals("crm", StringComparison.OrdinalIgnoreCase)
                 ? "/health/ready"
-                : (service.Equals("operations", StringComparison.OrdinalIgnoreCase) || service.Equals("courier", StringComparison.OrdinalIgnoreCase))
+                : (service.Equals("operations", StringComparison.OrdinalIgnoreCase) || service.Equals("courier", StringComparison.OrdinalIgnoreCase) || service.Equals("integrations", StringComparison.OrdinalIgnoreCase))
                     ? "/ready"
                     : "/health";
             var healthUrl = $"{destination.Value.TrimEnd('/')}{healthPath}";

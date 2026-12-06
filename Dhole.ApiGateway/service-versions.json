@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.195.5",
-  "releaseId": "DH-20261204-OBSERVER-EVIDENCE-1955",
+  "ecosystemVersion": "3.2.0",
+  "releaseId": "DH-20261205-UNIVERSAL-WEBHOOKS-320",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "1.15.4",
+      "version": "1.15.5",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
@@ -130,6 +130,18 @@
       "component": "GalagoCourierWorkers",
       "version": "0.7.1",
       "repository": "CustomCodeCR/GalagoCourierService"
+    },
+    {
+      "key": "integrations",
+      "component": "DholeIntegrationsService",
+      "version": "0.1.2",
+      "repository": "CustomCodeCR/DholeIntegrationsService"
+    },
+    {
+      "key": "integrations-workers",
+      "component": "DholeIntegrationsService",
+      "version": "0.1.2",
+      "repository": "CustomCodeCR/DholeIntegrationsService"
     }
   ]
 }

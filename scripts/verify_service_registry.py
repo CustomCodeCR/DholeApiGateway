@@ -26,3 +26,9 @@ assert 'app.MapGet("/api/system/versions"' in (root / "Dhole.ApiGateway/Program.
 assert 'Content Update="service-versions.json"' in (root / "Dhole.ApiGateway/Dhole.ApiGateway.csproj").read_text()
 assert 'COPY ["Directory.Build.targets", "./Directory.Build.targets"]' in (root / "Dhole.ApiGateway/Dockerfile").read_text()
 print("PASS gateway registry")
+
+assert next(s for s in manifest["services"] if s["key"]=="integrations")["component"]=="DholeIntegrationsService"
+assert next(s for s in manifest["services"] if s["key"]=="integrations-workers")["version"]=="0.1.2"
+assert '["Gateway:HealthChecks:integrations"] = "http://integrations-api:8080"' in program
+assert 'service.Equals("integrations", StringComparison.OrdinalIgnoreCase)' in program
+assert not any(r["Prefix"]=="/api/webhooks" for r in routes)

@@ -1,3 +1,7 @@
+## [1.16.0] - 2026-12-06
+
+- Route authenticated Webhooks console without enabling public carrier ingress or other business routes.
+
 ## [1.15.6] - 2026-12-06
 
 - PATCH: enable Analytics health-only probe and coordinate runtime monitoring registry. Do not publish Analytics business routes or carrier ingress.

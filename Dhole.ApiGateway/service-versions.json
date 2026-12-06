@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.2.3",
-  "releaseId": "DH-20261206-INTEGRATIONS-RUNTIME-323",
+  "ecosystemVersion": "3.3.0",
+  "releaseId": "DH-20261206-WEBHOOKS-CONSOLE-330",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "1.15.6",
+      "version": "1.16.0",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
       "key": "auth",
       "component": "DholeAuthService",
-      "version": "1.35.2",
+      "version": "2.1.0",
       "repository": "CustomCodeCR/DholeAuthService"
     },
     {
@@ -98,13 +98,13 @@
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "3.2.3",
+      "version": "3.3.0",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "3.2.3",
+      "version": "3.3.0",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {
@@ -128,7 +128,7 @@
     {
       "key": "integrations",
       "component": "DholeIntegrationsService",
-      "version": "0.1.4",
+      "version": "0.2.0",
       "repository": "CustomCodeCR/DholeIntegrationsService"
     },
     {

@@ -103,7 +103,20 @@ if (!string.IsNullOrWhiteSpace(courierHttpUrl))
         ["Gateway:HealthChecks:courier"]=courierHttpUrl
     });
 }
-// Monitoring only: do not expose webhook routes until the authentication contract is approved.
+// Staff console is distinct from third-party publication and public carrier ingress.
+// Add a narrow route without reusing an existing environment-specific route index.
+var integrationsConsoleRoutes = builder.Configuration.GetSection("Gateway:Routes").GetChildren().ToArray();
+var integrationsConsoleIndex = integrationsConsoleRoutes
+    .FirstOrDefault(x => string.Equals(x["Prefix"], "/api/integrations/webhooks", StringComparison.OrdinalIgnoreCase))?.Key
+    ?? (integrationsConsoleRoutes.Select(x => int.TryParse(x.Key, out var i) ? i : -1).DefaultIfEmpty(-1).Max() + 1).ToString();
+builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
+{
+    [$"Gateway:Routes:{integrationsConsoleIndex}:Prefix"] = "/api/integrations/webhooks",
+    [$"Gateway:Routes:{integrationsConsoleIndex}:Destination"] = "http://integrations-api:8080",
+    [$"Gateway:Routes:{integrationsConsoleIndex}:StripPrefix"] = "false",
+    [$"Gateway:Routes:{integrationsConsoleIndex}:TimeoutSeconds"] = "30"
+});
+// Public /api/webhooks/{provider}/{product} remains unpublished.
 builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
 {
     ["Gateway:HealthChecks:integrations"] = "http://integrations-api:8080"

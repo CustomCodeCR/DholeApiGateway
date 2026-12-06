@@ -1,3 +1,7 @@
+## [1.15.6] - 2026-12-06
+
+- PATCH: coordinate real Analytics and Integrations runtime monitoring and register release versions; retain staging Analytics routing. Production receives health-only Analytics configuration.
+
 ## [1.15.5] - 2026-12-06
 
 - PATCH: add Integrations API readiness and registered API/worker version to monitoring; no webhook routing or public ingress activation.

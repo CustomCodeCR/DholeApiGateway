@@ -1,3 +1,7 @@
+## [1.15.6] - 2026-12-06
+
+- PATCH: enable Analytics health-only probe and coordinate runtime monitoring registry. Do not publish Analytics business routes or carrier ingress.
+
 ## [1.15.5] - 2026-12-06
 
 - PATCH: register Integrations API readiness and API/worker versions without exposing webhook routes.

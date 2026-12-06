@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeApiGateway",
-  "version": "1.15.6",
-  "ecosystemVersion": "3.2.3",
-  "releaseId": "DH-20261206-INTEGRATIONS-RUNTIME-323",
+  "version": "1.16.0",
+  "ecosystemVersion": "3.3.0",
+  "releaseId": "DH-20261206-WEBHOOKS-CONSOLE-330",
   "releaseStatus": "master-candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261206-INTEGRATIONS-RUNTIME-323"
+  "businessReleaseId": "DH-20261206-WEBHOOKS-CONSOLE-330"
 }

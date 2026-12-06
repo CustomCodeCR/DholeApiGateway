@@ -1,3 +1,7 @@
+## [1.16.0] - 2026-12-06
+
+- Route employee Webhooks console to Integrations without exposing carrier ingress or modifying third-party API publication.
+
 ## [1.15.6] - 2026-12-06
 
 - PATCH: coordinate real Analytics and Integrations runtime monitoring and register release versions; retain staging Analytics routing. Production receives health-only Analytics configuration.

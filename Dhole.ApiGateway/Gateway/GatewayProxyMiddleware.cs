@@ -425,8 +425,9 @@ public sealed class GatewayProxyMiddleware(
             targetUri
         );
 
-        CopyRequestHeaders(context, requestMessage);
-
+        // Create the body once, before copying content headers. Replacing the
+        // StreamContent after copying headers discarded Content-Length and other
+        // metadata, and could change how OAuth form bodies are framed upstream.
         if (
             HttpMethods.IsPost(context.Request.Method)
             || HttpMethods.IsPut(context.Request.Method)
@@ -434,15 +435,9 @@ public sealed class GatewayProxyMiddleware(
         )
         {
             requestMessage.Content = new StreamContent(context.Request.Body);
-
-            if (!string.IsNullOrWhiteSpace(context.Request.ContentType))
-            {
-                requestMessage.Content.Headers.TryAddWithoutValidation(
-                    "Content-Type",
-                    context.Request.ContentType
-                );
-            }
         }
+
+        CopyRequestHeaders(context, requestMessage);
 
         return requestMessage;
     }

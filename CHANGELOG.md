@@ -1,3 +1,7 @@
+## [1.18.2] - 2026-12-07
+
+- Synchronize service version registry for carrier API explorer 3.12.0. Existing carrier routes and public webhook protections unchanged.
+
 ## [1.18.1] - 2026-12-07
 
 - Verify the shared Integrations API/worker assembly version instead of the obsolete hardcoded worker version. Keep the dedicated inbound route and existing authorization checks.

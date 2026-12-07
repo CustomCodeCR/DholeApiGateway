@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.11.0",
-  "releaseId": "DH-20261207-WEBHOOK-OAUTH-3110",
+  "ecosystemVersion": "3.12.0",
+  "releaseId": "DH-20261207-CARRIER-API-EXPLORER-3120",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "1.18.1",
+      "version": "1.18.2",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
@@ -98,13 +98,13 @@
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "3.11.0",
+      "version": "3.12.0",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "3.11.0",
+      "version": "3.12.0",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {
@@ -134,13 +134,13 @@
     {
       "key": "integrations",
       "component": "DholeIntegrationsService",
-      "version": "0.5.1",
+      "version": "0.6.0",
       "repository": "CustomCodeCR/DholeIntegrationsService"
     },
     {
       "key": "integrations-workers",
       "component": "DholeIntegrationsService",
-      "version": "0.5.1",
+      "version": "0.6.0",
       "repository": "CustomCodeCR/DholeIntegrationsService"
     }
   ]

@@ -1,3 +1,7 @@
+## [1.17.0] - 2026-12-07 (candidate)
+
+- Gate protected ERP/Courier/Cloud/X4 routes for authenticated user sessions by delegating the original bearer to the authoritative Auth system-access check. Preserve shared login, password change, profile and public/service authorization routes; fail closed if the access check is unavailable.
+
 ## [1.16.0] - 2026-12-06
 
 - Route employee Webhooks console to Integrations without exposing carrier ingress or modifying third-party API publication.

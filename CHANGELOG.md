@@ -1,3 +1,7 @@
+## [1.18.3] - 2026-12-07
+
+- Preserve original proxied request content headers and body for OAuth forms and JSON. Regression coverage; authorization and quotas unchanged.
+
 ## [1.18.2] - 2026-12-07
 
 - Synchronize service version registry for carrier API explorer 3.12.0. Existing carrier routes and public webhook protections unchanged.

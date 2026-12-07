@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeApiGateway",
-  "version": "1.17.0",
-  "ecosystemVersion": "3.5.0",
-  "releaseId": "DH-20261207-USER-SYSTEM-ACCESS-350",
+  "version": "1.18.1",
+  "ecosystemVersion": "3.11.0",
+  "releaseId": "DH-20261207-WEBHOOK-OAUTH-3110",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261207-USER-SYSTEM-ACCESS-350"
+  "businessReleaseId": "DH-20261207-WEBHOOK-OAUTH-3110"
 }

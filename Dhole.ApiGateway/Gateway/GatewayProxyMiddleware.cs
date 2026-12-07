@@ -79,7 +79,7 @@ public sealed class GatewayProxyMiddleware(
             "Gateway forwarding {Method} {Path} to {TargetUri} with timeout {TimeoutSeconds}s",
             context.Request.Method,
             context.Request.Path,
-            targetUri,
+            path.StartsWith("/api/webhooks/", StringComparison.OrdinalIgnoreCase) ? new Uri(targetUri).GetLeftPart(UriPartial.Path) : targetUri,
             timeoutSeconds
         );
 
@@ -131,7 +131,7 @@ public sealed class GatewayProxyMiddleware(
             logger.LogError(
                 exception,
                 "Gateway could not reach destination {TargetUri}",
-                targetUri
+                path.StartsWith("/api/webhooks/", StringComparison.OrdinalIgnoreCase) ? new Uri(targetUri).GetLeftPart(UriPartial.Path) : targetUri
             );
 
             if (!context.Response.HasStarted)

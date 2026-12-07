@@ -352,6 +352,7 @@ app.UseWebSockets();
 app.UseAuthentication();
 app.UseRateLimiter();
 app.UseAuthorization();
+app.UseMiddleware<SystemAccessMiddleware>();
 
 // Keep the catalog and route discovery usable even if PostgreSQL is unavailable.
 // Persistence and external traffic fail closed with a descriptive 503 rather than 404.

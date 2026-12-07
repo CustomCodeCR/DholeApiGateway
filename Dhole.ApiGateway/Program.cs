@@ -117,7 +117,18 @@ builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
     [$"Gateway:Routes:{integrationsConsoleIndex}:StripPrefix"] = "false",
     [$"Gateway:Routes:{integrationsConsoleIndex}:TimeoutSeconds"] = "30"
 });
-// Public /api/webhooks/{provider}/{product} remains unpublished.
+// Route only the dedicated inbound prefix. Integrations authenticates every delivery
+// and token request; staff JWTs do not authorize inbound webhook delivery.
+var inboundRoutes = builder.Configuration.GetSection("Gateway:Routes").GetChildren().ToArray();
+var inboundIndex = inboundRoutes.FirstOrDefault(x => string.Equals(x["Prefix"], "/api/webhooks/", StringComparison.OrdinalIgnoreCase))?.Key
+    ?? (inboundRoutes.Select(x => int.TryParse(x.Key,out var i)?i:-1).DefaultIfEmpty(-1).Max()+1).ToString();
+builder.Configuration.AddInMemoryCollection(new Dictionary<string,string?>
+{
+    [$"Gateway:Routes:{inboundIndex}:Prefix"] = "/api/webhooks/",
+    [$"Gateway:Routes:{inboundIndex}:Destination"] = "http://integrations-api:8080",
+    [$"Gateway:Routes:{inboundIndex}:StripPrefix"] = "false",
+    [$"Gateway:Routes:{inboundIndex}:TimeoutSeconds"] = "30"
+});
 builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
 {
     ["Gateway:HealthChecks:integrations"] = "http://integrations-api:8080"

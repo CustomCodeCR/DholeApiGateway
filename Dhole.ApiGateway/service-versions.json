@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.5.0",
-  "releaseId": "DH-20261207-USER-SYSTEM-ACCESS-350",
+  "ecosystemVersion": "3.11.0",
+  "releaseId": "DH-20261207-WEBHOOK-OAUTH-3110",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "1.17.0",
+      "version": "1.18.0",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
       "key": "auth",
       "component": "DholeAuthService",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "repository": "CustomCodeCR/DholeAuthService"
     },
     {
@@ -26,7 +26,7 @@
     {
       "key": "operations",
       "component": "DholeOperationsService",
-      "version": "0.55.2",
+      "version": "0.56.0",
       "repository": "CustomCodeCR/DholeOperationsService"
     },
     {
@@ -44,7 +44,7 @@
     {
       "key": "pricing",
       "component": "DholePricingService",
-      "version": "1.35.38",
+      "version": "1.37.0",
       "repository": "CustomCodeCR/DholePricingService"
     },
     {
@@ -92,19 +92,19 @@
     {
       "key": "content",
       "component": "DholeContentService",
-      "version": "1.5.3",
+      "version": "3.0.0",
       "repository": "CustomCodeCR/DholeContentService"
     },
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "3.5.0",
+      "version": "3.11.0",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "3.5.0",
+      "version": "3.11.0",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {
@@ -116,13 +116,13 @@
     {
       "key": "courier",
       "component": "GalagoCourierService",
-      "version": "0.7.1",
+      "version": "0.9.4",
       "repository": "CustomCodeCR/GalagoCourierService"
     },
     {
       "key": "galago-web",
       "component": "GalagoWeb",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "repository": "CustomCodeCR/GalagoWeb"
     },
     {
@@ -134,13 +134,13 @@
     {
       "key": "integrations",
       "component": "DholeIntegrationsService",
-      "version": "0.2.0",
+      "version": "0.5.0",
       "repository": "CustomCodeCR/DholeIntegrationsService"
     },
     {
       "key": "integrations-workers",
       "component": "DholeIntegrationsService",
-      "version": "0.1.2",
+      "version": "0.5.0",
       "repository": "CustomCodeCR/DholeIntegrationsService"
     }
   ]

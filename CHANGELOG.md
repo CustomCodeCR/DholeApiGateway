@@ -1,3 +1,7 @@
+## [1.18.0] - 2026-12-07 (candidate)
+
+- Route inbound webhook OAuth token and callback paths to Integrations without changing staff or external API authorization. Downstream ingress remains disabled until coordinated staging validation.
+
 ## [1.17.0] - 2026-12-07 (candidate)
 
 - Gate protected ERP/Courier/Cloud/X4 routes for authenticated user sessions by delegating the original bearer to the authoritative Auth system-access check. Preserve shared login, password change, profile and public/service authorization routes; fail closed if the access check is unavailable.

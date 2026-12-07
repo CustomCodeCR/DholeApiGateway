@@ -1,3 +1,7 @@
+## [1.18.1] - 2026-12-07
+
+- Verify the shared Integrations API/worker assembly version instead of the obsolete hardcoded worker version. Keep the dedicated inbound route and existing authorization checks.
+
 ## [1.18.0] - 2026-12-07 (candidate)
 
 - Route inbound webhook OAuth token and callback paths to Integrations without changing staff or external API authorization. Downstream ingress remains disabled until coordinated staging validation.

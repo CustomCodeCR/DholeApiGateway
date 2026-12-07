@@ -28,7 +28,14 @@ assert 'COPY ["Directory.Build.targets", "./Directory.Build.targets"]' in (root 
 print("PASS gateway registry")
 
 assert next(s for s in manifest["services"] if s["key"]=="integrations")["component"]=="DholeIntegrationsService"
-assert next(s for s in manifest["services"] if s["key"]=="integrations-workers")["version"]=="0.1.2"
+integration = next(s for s in manifest["services"] if s["key"]=="integrations")
+worker = next(s for s in manifest["services"] if s["key"]=="integrations-workers")
+assert worker["component"] == integration["component"] == "DholeIntegrationsService"
+assert worker["repository"] == integration["repository"]
+assert worker["version"] == integration["version"], "API and worker are built from the same versioned source"
+assert tuple(map(int, integration["version"].split("."))) >= (0, 5, 1)
+assert 'Prefix"] = "/api/webhooks/"' in program
+assert 'Destination"] = "http://integrations-api:8080"' in program
 assert '["Gateway:HealthChecks:integrations"] = "http://integrations-api:8080"' in program
 assert 'service.Equals("integrations", StringComparison.OrdinalIgnoreCase)' in program
 assert not any(r["Prefix"]=="/api/webhooks" for r in routes)

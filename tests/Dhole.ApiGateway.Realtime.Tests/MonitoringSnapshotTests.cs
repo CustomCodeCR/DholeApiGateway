@@ -8,12 +8,19 @@ namespace Dhole.ApiGateway.Realtime.Tests;
 public sealed class MonitoringSnapshotTests
 {
     [Fact]
-    public void OnlyAuthenticatedMonitoringOperatorsCanRead()
+    public void MonitoringActionsRequireDistinctExplicitScopes()
     {
+        static ClaimsPrincipal WithScope(string scope) => new(new ClaimsIdentity([new Claim("scope", scope)], "jwt"));
         Assert.False(MonitoringSnapshot.CanRead(new ClaimsPrincipal()));
-        Assert.False(MonitoringSnapshot.CanRead(new ClaimsPrincipal(new ClaimsIdentity([new Claim("scope","pricing.rates.view")], "jwt"))));
-        Assert.True(MonitoringSnapshot.CanRead(new ClaimsPrincipal(new ClaimsIdentity([new Claim("scope","monitoring.services.view")], "jwt"))));
-        Assert.True(MonitoringSnapshot.CanRead(new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.Role,"SuperAdmin")], "jwt"))));
+        Assert.False(MonitoringSnapshot.CanRead(WithScope("monitoring.services.view")));
+        Assert.False(MonitoringSnapshot.CanRead(WithScope("pricing.rates.view")));
+        Assert.False(MonitoringSnapshot.CanRead(new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.Role, "SuperAdmin")], "jwt"))));
+        string[] actions = [MonitoringSnapshot.StatusView, MonitoringSnapshot.SubscriptionView, MonitoringSnapshot.SubscriptionEdit];
+        foreach (var granted in actions)
+            foreach (var required in actions)
+                Assert.Equal(granted == required, MonitoringSnapshot.CanAccess(WithScope(granted), required));
+        Assert.False(MonitoringSnapshot.CanAccess(WithScope("arbitrary"), "arbitrary"));
+        Assert.True(MonitoringSnapshot.CanRead(WithScope("pricing.rates.view " + MonitoringSnapshot.StatusView)));
     }
 
     [Fact]

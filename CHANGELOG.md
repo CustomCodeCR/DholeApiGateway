@@ -1,3 +1,7 @@
+## [2.0.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Separate observer status and self-subscription read/update authorization. Require explicit endpoint scopes instead of legacy broad scope or role-name bypass; preserve identity and environment constraints. Public health/version probes, proxy policies, third-party and realtime contracts require coordinated review. Auth, Web, CI and staging required.
+
 ## [1.18.3] - 2026-12-07
 
 - Preserve original proxied request content headers and body for OAuth forms and JSON. Regression coverage; authorization and quotas unchanged.

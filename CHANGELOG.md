@@ -1,3 +1,7 @@
+## [2.14.9] - 2026-12-12 (candidate batch 54)
+
+- Synchronize Dynamics 2.1.0 and Auth 3.16.0 candidate registry; routing unchanged.
+
 ## [2.14.8] - 2026-12-12 (partial candidate; not deployable)
 
 - Batch 53: synchronize Agent 2.4.0 and Auth 3.15.0 candidate registry; no routing or transport changes.

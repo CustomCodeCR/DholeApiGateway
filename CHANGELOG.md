@@ -1,3 +1,7 @@
+## [2.14.8] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 53: synchronize Agent 2.4.0 and Auth 3.15.0 candidate registry; no routing or transport changes.
+
 ## [2.14.7] - 2026-12-12 (partial candidate; not deployable)
 
 - Batch 52: synchronize Agent 2.3.0 and Auth 3.14.0 candidate version registry; no routing or transport changes.

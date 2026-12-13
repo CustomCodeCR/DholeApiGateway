@@ -1,3 +1,7 @@
+## [2.14.31] - 2026-12-13 (candidate)
+
+- Reconcile Pricing and Reports machine authorization candidate component versions. No proxy or runtime routing changes.
+
 ## [2.14.30] - 2026-12-13 (candidate batch 96)
 
 - Synchronize inventory with the endpoint reconciliation audit candidate. No routing or runtime authorization changes.

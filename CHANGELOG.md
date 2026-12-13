@@ -1,3 +1,7 @@
+## [2.9.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 41: issue AuditLogs-specific route inventory machine scope alongside eight previously migrated services; retain legacy only for unmigrated catalogs and synchronize candidate versions.
+
 ## [2.8.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Batch 40: issue Notifications-specific route inventory machine scope alongside seven previously migrated services; retain legacy only for unmigrated catalogs and synchronize candidate versions.

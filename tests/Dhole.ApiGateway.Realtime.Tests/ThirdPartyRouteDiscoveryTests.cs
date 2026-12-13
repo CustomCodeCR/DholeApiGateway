@@ -24,7 +24,9 @@ public sealed class ThirdPartyRouteDiscoveryTests
     [InlineData("STORAGE", "dhole.storage.internal.third-party-route-catalog.view")]
     [InlineData("notifications", "dhole.notifications.internal.third-party-route-catalog.view")]
     [InlineData("NOTIFICATIONS", "dhole.notifications.internal.third-party-route-catalog.view")]
-    [InlineData("auditlogs", "integrations.thirdparty.manage")]
+    [InlineData("auditlogs", "dhole.auditlogs.internal.third-party-route-catalog.view")]
+    [InlineData("AUDITLOGS", "dhole.auditlogs.internal.third-party-route-catalog.view")]
+    [InlineData("content", "integrations.thirdparty.manage")]
     public void InventoryCredentialsAreBoundToMigratedService(string service, string expected)
     {
         Assert.Equal(expected, ThirdPartyRouteDiscovery.InventoryScope(service));

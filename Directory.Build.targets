@@ -1,8 +1,8 @@
 <Project>
   <PropertyGroup>
-    <Version>2.14.40</Version>
-    <AssemblyVersion>2.14.40.0</AssemblyVersion>
-    <FileVersion>2.14.40.0</FileVersion>
-    <InformationalVersion>2.14.40</InformationalVersion>
+    <Version>2.14.41</Version>
+    <AssemblyVersion>2.14.41.0</AssemblyVersion>
+    <FileVersion>2.14.41.0</FileVersion>
+    <InformationalVersion>2.14.41</InformationalVersion>
   </PropertyGroup>
 </Project>

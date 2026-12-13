@@ -1,3 +1,7 @@
+## [2.14.41] - 2026-12-13 (reconciliation candidate)
+
+- Reconcile master exact-image deployment, exclusive lease, sanitized third-party diagnostics and SLO; preserve candidate environment-specific staging, granular route discovery, monitoring scopes, Analytics and dedicated webhook routing (production ingress remains disabled at owner). Synchronize global 7.0.13 registry. CI and coordinated staging pending.
+
 ## [2.14.40] - 2026-12-13 (reconciliation candidate)
 
 - Synchronize ecosystem 7.0.12, Content 4.0.1 and Integrations 1.0.2 master reconciliation. Metadata only; CI, scope reconciliation and staging remain pending.

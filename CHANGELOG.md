@@ -1,3 +1,7 @@
+## [2.13.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 45: issue Agent-specific route inventory machine scope for the registered agents prefix, alongside twelve migrated services; retain legacy for unmigrated catalogs and synchronize candidate versions.
+
 ## [2.12.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Batch 44: issue AI-specific route inventory machine scope alongside eleven migrated services; retain legacy for unmigrated catalogs and synchronize candidate versions.

@@ -1,3 +1,7 @@
+## [2.14.6] - 2026-12-12 (partial candidate; not deployable)
+
+- Synchronize Agent 2.2.0 and Auth 3.13.0 extraction scope candidate versions. No proxy contract changes.
+
 ## [2.14.5] - 2026-12-12 (partial candidate; not deployable)
 
 - Synchronize Agent 2.1.1 and Auth 3.12.0 granular provider, definition and credential candidate versions. No proxy contract changes.

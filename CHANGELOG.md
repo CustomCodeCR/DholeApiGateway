@@ -1,3 +1,7 @@
+## [2.14.46] - 2026-12-13
+
+- Synchronize coordinated Operations 1.4.1 production exact-image reconciliation candidate; no staging or production promotion.
+
 ## [2.14.45] - 2026-12-13
 
 - Synchronize coordinated System production safeguard reconciliation candidate; no staging or production promotion.

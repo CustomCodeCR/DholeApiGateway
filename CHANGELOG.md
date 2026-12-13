@@ -1,3 +1,7 @@
+## [2.14.32] - 2026-12-13 (candidate reconciliation)
+
+- Align candidate Web and System versions after develop reconciliation. No proxy or runtime routing changes.
+
 ## [2.14.31] - 2026-12-13 (candidate)
 
 - Reconcile Pricing and Reports machine authorization candidate component versions. No proxy or runtime routing changes.

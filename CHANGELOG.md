@@ -1,3 +1,7 @@
+## [2.14.26] - 2026-12-13 (candidate batch 91)
+
+- Reconcile the service version inventory with current coordinated candidate branches. No proxy or realtime transport change. CI and staging pending.
+
 ## [2.14.25] - 2026-12-13 (candidate batch 66)
 
 - Synchronize Auth 3.25.1 candidate test correction. No proxy changes.

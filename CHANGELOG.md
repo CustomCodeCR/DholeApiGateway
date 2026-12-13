@@ -1,3 +1,7 @@
+## [2.14.10] - 2026-12-12 (candidate batch 54)
+
+- Synchronize Auth 3.16.1 candidate after catalog-test fix.
+
 ## [2.14.9] - 2026-12-12 (candidate batch 54)
 
 - Synchronize Dynamics 2.1.0 and Auth 3.16.0 candidate registry; routing unchanged.

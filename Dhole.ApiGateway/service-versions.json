@@ -8,7 +8,7 @@
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "2.4.0",
+      "version": "2.5.0",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
@@ -26,7 +26,7 @@
     {
       "key": "operations",
       "component": "DholeOperationsService",
-      "version": "0.89.0",
+      "version": "1.0.0",
       "repository": "CustomCodeCR/DholeOperationsService"
     },
     {

@@ -1,3 +1,7 @@
+## [2.5.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 37: issue the Operations-specific route inventory machine scope in addition to Auth, Config, Pricing and CRM; retain legacy only for unmigrated service catalogs and synchronize candidate versions.
+
 ## [2.4.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Batch 36: issue the CRM-specific route inventory machine scope in addition to Auth, Config and Pricing; retain legacy only for unmigrated service catalogs and synchronize candidate versions.

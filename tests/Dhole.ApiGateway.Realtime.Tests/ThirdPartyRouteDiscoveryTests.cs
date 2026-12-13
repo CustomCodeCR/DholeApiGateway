@@ -7,6 +7,16 @@ namespace Dhole.ApiGateway.Realtime.Tests;
 
 public sealed class ThirdPartyRouteDiscoveryTests
 {
+    [Theory]
+    [InlineData("auth", "dhole.auth.internal.third-party-route-catalog.view")]
+    [InlineData("AUTH", "dhole.auth.internal.third-party-route-catalog.view")]
+    [InlineData("config", "integrations.thirdparty.manage")]
+    [InlineData("crm", "integrations.thirdparty.manage")]
+    public void InventoryCredentialsAreBoundToMigratedService(string service, string expected)
+    {
+        Assert.Equal(expected, ThirdPartyRouteDiscovery.InventoryScope(service));
+    }
+
     private static GatewayOptions Registry() => new()
     {
         Routes =

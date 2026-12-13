@@ -100,7 +100,12 @@ public static class ThirdPartyApiEndpoints
                 UserId = "31b0f3f4-9187-4667-b85c-b871ce6399ab",
                 UserName = "dhole-route-discovery",
                 UserType = "service",
-                Scopes = ["integrations.thirdparty.manage"],
+                Scopes = [ThirdPartyRouteDiscovery.InventoryScope(service)],
+                ExtraClaims = new Dictionary<string, string>
+                {
+                    ["integration_source"] = "dhole-route-discovery",
+                    ["integration_target"] = service.ToLowerInvariant(),
+                },
             });
             return Results.Ok(await ThirdPartyRouteDiscovery.DiscoverAsync(
                 service, cfg, gateway.Value, clients, "Bearer " + catalogToken, ctx.RequestAborted));

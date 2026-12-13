@@ -1,3 +1,7 @@
+## [2.1.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Issue a dedicated Auth route inventory capability to the fixed discovery machine identity. Keep other service inventories on their existing technical credential until coordinated migration. Administrative permissions and public API-key contracts remain unchanged.
+
 ## [2.0.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Separate Operations realtime ticket issuance and event recovery at the Gateway edge; preserve owner ACL and WebSocket ticket redemption. Match route segment boundaries, redact proxy query logs and include dedicated authorization tests in candidate CI.

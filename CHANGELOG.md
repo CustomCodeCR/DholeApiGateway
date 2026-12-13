@@ -1,5 +1,7 @@
 ## [2.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Require 15 independent third-party administration endpoint scopes. Preserve external API-key authorization, route discovery machine identity and preview restrictions; live UI test remains API-key authenticated.
+
 - Separate observer status and self-subscription read/update authorization. Require explicit endpoint scopes instead of legacy broad scope or role-name bypass; preserve identity and environment constraints. Public health/version probes, proxy policies, third-party and realtime contracts require coordinated review. Auth, Web, CI and staging required.
 
 ## [1.18.3] - 2026-12-07

@@ -8,13 +8,13 @@
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "2.14.2",
+      "version": "2.14.3",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
       "key": "auth",
       "component": "DholeAuthService",
-      "version": "3.10.0",
+      "version": "3.10.1",
       "repository": "CustomCodeCR/DholeAuthService"
     },
     {

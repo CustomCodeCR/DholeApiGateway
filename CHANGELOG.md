@@ -1,3 +1,7 @@
+## [2.14.3] - 2026-12-12 (partial candidate; not deployable)
+
+- Synchronize Auth 3.10.1 after fresh administrator initialization fix.
+
 ## [2.14.2] - 2026-12-12 (partial candidate; not deployable)
 
 - Synchronize Integrations API/worker 1.0.1 and Auth 3.10.0 with the granular webhook scopes candidate; preserve existing proxy and public OAuth ingress routing.

@@ -1,3 +1,7 @@
+## [2.14.23] - 2026-12-13 (candidate batch 65)
+
+- Synchronize CRM 2.3.0 and Auth 3.24.0 candidate metadata. No proxy or event contract changes. CI and coordinated staging pending.
+
 ## [2.14.22] - 2026-12-13 (candidate batch 64)
 
 - Synchronize Dynamics 2.2.0 and Auth 3.23.0 candidate metadata; no changes to proxy or machine token issuance. CI and coordinated staging pending.

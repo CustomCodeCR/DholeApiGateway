@@ -1,4 +1,8 @@
-## 2.14.43 - 2026-12-13
+## [2.14.44] - 2026-12-13
+
+- Correct release heading format and synchronize candidate versions for mandatory semantic-version validation.
+
+## [2.14.43] - 2026-12-13
 
 - Synchronize CRM 2.3.1 reconciliation candidate and ecosystem 7.0.15; CI and staging pending.
 

@@ -1,3 +1,7 @@
+## [2.14.38] - 2026-12-13 (reconciliation candidate)
+
+- Synchronize ecosystem 7.0.10 and Reports/Dynamics 5.0.2 master reconciliation. Metadata only; CI, scope reconciliation and staging remain pending.
+
 ## [2.14.37] - 2026-12-13 (reconciliation candidate)
 
 - Synchronize ecosystem 7.0.9, AuditLogs 2.1.1 and Storage 3.0.1 production reconciliation. Metadata only; coordinated CI, scope reconciliation and staging remain pending.

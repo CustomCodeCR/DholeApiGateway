@@ -1,3 +1,7 @@
+## [2.14.22] - 2026-12-13 (candidate batch 64)
+
+- Synchronize Dynamics 2.2.0 and Auth 3.23.0 candidate metadata; no changes to proxy or machine token issuance. CI and coordinated staging pending.
+
 ## [2.14.21] - 2026-12-13 (candidate batch 63)
 
 - Synchronize Auth 3.22.1 cumulative migration test corrections; no proxy changes. Previous Gateway 2.14.20 version and build CI passed; new candidate CI pending.

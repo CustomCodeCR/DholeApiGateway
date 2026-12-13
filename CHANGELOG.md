@@ -1,3 +1,7 @@
+## [2.14.51] - 2026-12-13
+
+- Authorize monitoring realtime subscriptions independently of snapshot availability, preserving the existing status scope and ERP access checks.
+
 ## [2.14.50] - 2026-12-13
 
 - Record sanitized upstream authorization failure status, preserve trace IDs and explicit session/system authorization outcomes, and synchronize the candidate service version registry for uniform 128 KiB request header support. No authorization bypass. CI/staging pending.

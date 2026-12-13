@@ -1,3 +1,7 @@
+## [2.14.45] - 2026-12-13
+
+- Synchronize coordinated System production safeguard reconciliation candidate; no staging or production promotion.
+
 ## [2.14.44] - 2026-12-13
 
 - Correct release heading format and synchronize candidate versions for mandatory semantic-version validation.

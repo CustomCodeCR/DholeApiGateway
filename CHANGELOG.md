@@ -1,3 +1,7 @@
+## [2.14.47] - 2026-12-13
+
+- Synchronize Pricing 4.0.1 production reconciliation, dedicated Reports credential and exact-image deployment safeguards. CI and authenticated staging remain pending.
+
 ## [2.14.46] - 2026-12-13
 
 - Synchronize coordinated Operations 1.4.1 production exact-image reconciliation candidate; no staging or production promotion.

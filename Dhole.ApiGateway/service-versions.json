@@ -8,7 +8,7 @@
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
@@ -44,7 +44,7 @@
     {
       "key": "pricing",
       "component": "DholePricingService",
-      "version": "1.40.1",
+      "version": "2.0.0",
       "repository": "CustomCodeCR/DholePricingService"
     },
     {

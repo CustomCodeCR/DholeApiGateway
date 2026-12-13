@@ -1,3 +1,7 @@
+## [2.3.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 35: issue Pricing-specific route inventory scope, preserving Auth/Config and compatibility for unmigrated catalogs; synchronize release candidate versions.
+
 ## [2.2.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Batch 34: issue the Config-specific route inventory scope in addition to Auth; retain legacy scope only for unmigrated service catalogs. Synchronize candidate service versions.

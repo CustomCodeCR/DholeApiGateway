@@ -1,3 +1,7 @@
+## [2.14.1] - 2026-12-12 (partial candidate; not deployable)
+
+- Synchronize Analytics 1.0.1 integration smoke candidate version; no additional routes or permissions changed.
+
 ## [2.14.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Issue dedicated Dynamics route inventory capability for both registered Gateway aliases; synchronize Analytics, Dynamics and Auth candidate versions.

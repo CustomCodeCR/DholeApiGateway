@@ -1,3 +1,7 @@
+## [2.14.18] - 2026-12-13 (candidate batch 62)
+
+- Synchronize Auth 3.21.1 catalog correction.
+
 ## [2.14.17] - 2026-12-13 (candidate batch 62)
 
 - Synchronize Operations 1.2.0 and Auth 3.21.0 candidate metadata.

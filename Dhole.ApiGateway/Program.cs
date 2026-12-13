@@ -9,6 +9,12 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
+// Granular permission claims can exceed the 32 KiB default; keep a finite budget.
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.Limits.MaxRequestHeadersTotalSize = 128 * 1024;
+    options.Limits.Http2.MaxRequestHeaderFieldSize = 128 * 1024;
+});
 
 var contentHttpUrl = builder.Configuration["CONTENT_HTTP_URL"]?.Trim().TrimEnd('/');
 if (!string.IsNullOrWhiteSpace(contentHttpUrl))

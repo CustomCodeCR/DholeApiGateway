@@ -1,3 +1,7 @@
+## 2.14.43 - 2026-12-13
+
+- Synchronize CRM 2.3.1 reconciliation candidate and ecosystem 7.0.15; CI and staging pending.
+
 ## [2.14.42] - 2026-12-13 (reconciliation candidate)
 
 - Synchronize ecosystem 7.0.14, Auth 3.50.1 and GalagoWeb 1.1.3 reconciliations. Metadata only; CI and staging remain pending.

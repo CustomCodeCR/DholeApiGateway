@@ -1,3 +1,7 @@
+## [2.14.15] - 2026-12-13 (candidate batch 57)
+
+- Synchronize CRM 2.1.1 HTTP test reconciliation.
+
 ## [2.14.14] - 2026-12-13 (candidate batch 57)
 
 - Synchronize CRM 2.1.0 and Auth 3.19.0 candidate versions; proxy and realtime contracts unchanged.

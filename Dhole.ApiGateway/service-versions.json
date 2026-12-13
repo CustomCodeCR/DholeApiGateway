@@ -8,7 +8,7 @@
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "2.14.14",
+      "version": "2.14.15",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
@@ -20,7 +20,7 @@
     {
       "key": "crm",
       "component": "DholeCRMService",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "repository": "CustomCodeCR/DholeCRMService"
     },
     {

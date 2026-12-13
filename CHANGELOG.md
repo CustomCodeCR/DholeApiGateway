@@ -1,3 +1,7 @@
+## [2.14.19] - 2026-12-13 (candidate batch 62)
+
+- Synchronize Auth 3.21.2 test correction.
+
 ## [2.14.18] - 2026-12-13 (candidate batch 62)
 
 - Synchronize Auth 3.21.1 catalog correction.

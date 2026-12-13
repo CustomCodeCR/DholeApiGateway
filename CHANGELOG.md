@@ -1,3 +1,7 @@
+## [2.14.11] - 2026-12-13 (candidate batch 55)
+
+- Sync Pricing 2.1.0 and Auth 3.17.0 candidate versions; technical consumer scope review pending.
+
 ## [2.14.10] - 2026-12-12 (candidate batch 54)
 
 - Synchronize Auth 3.16.1 candidate after catalog-test fix.

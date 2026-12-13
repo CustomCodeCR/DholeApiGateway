@@ -1,3 +1,7 @@
+## [2.14.24] - 2026-12-13 (candidate batch 66)
+
+- Synchronize Operations 1.3.0 and Auth 3.25.0 candidate metadata. No proxy or event contract changes. CI and coordinated staging pending.
+
 ## [2.14.23] - 2026-12-13 (candidate batch 65)
 
 - Synchronize CRM 2.3.0 and Auth 3.24.0 candidate metadata. No proxy or event contract changes. CI and coordinated staging pending.

@@ -1,3 +1,7 @@
+## [2.14.12] - 2026-12-13 (candidate batch 56)
+
+- Synchronize Operations 1.1.0 and Auth 3.18.0 candidate service versions; existing proxy and realtime transport unchanged.
+
 ## [2.14.11] - 2026-12-13 (candidate batch 55)
 
 - Sync Pricing 2.1.0 and Auth 3.17.0 candidate versions; technical consumer scope review pending.

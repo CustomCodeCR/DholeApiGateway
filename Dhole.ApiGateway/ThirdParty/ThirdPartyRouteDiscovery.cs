@@ -19,11 +19,13 @@ public static class ThirdPartyRouteDiscovery
     private static readonly Regex SafePath = new(@"^/api/[a-z0-9-]+(?:/[a-zA-Z0-9_.-]+|/\{[a-zA-Z][a-zA-Z0-9_]*(?::[a-zA-Z0-9()|_-]+)?\})*/?$", RegexOptions.Compiled);
     private static readonly Regex SafeService = new(@"^[a-z0-9-]{2,40}$", RegexOptions.Compiled);
 
-    // Auth has migrated; other services retain the existing technical contract until their own migration.
-    public static string InventoryScope(string service) =>
-        string.Equals(service, "auth", StringComparison.OrdinalIgnoreCase)
-            ? "dhole.auth.internal.third-party-route-catalog.view"
-            : "integrations.thirdparty.manage";
+    // Migrated services have exact machine capabilities; other catalogs keep their existing technical contract.
+    public static string InventoryScope(string service) => service.ToLowerInvariant() switch
+    {
+        "auth" => "dhole.auth.internal.third-party-route-catalog.view",
+        "config" => "dhole.config.internal.third-party-route-catalog.view",
+        _ => "integrations.thirdparty.manage"
+    };
 
     public static IReadOnlyList<DiscoveredService> Services(GatewayOptions gateway) =>
         gateway.Routes.Select(x => x.Prefix.TrimEnd('/'))

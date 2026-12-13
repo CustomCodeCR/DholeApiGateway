@@ -10,7 +10,8 @@ public sealed class ThirdPartyRouteDiscoveryTests
     [Theory]
     [InlineData("auth", "dhole.auth.internal.third-party-route-catalog.view")]
     [InlineData("AUTH", "dhole.auth.internal.third-party-route-catalog.view")]
-    [InlineData("config", "integrations.thirdparty.manage")]
+    [InlineData("config", "dhole.config.internal.third-party-route-catalog.view")]
+    [InlineData("CONFIG", "dhole.config.internal.third-party-route-catalog.view")]
     [InlineData("crm", "integrations.thirdparty.manage")]
     public void InventoryCredentialsAreBoundToMigratedService(string service, string expected)
     {

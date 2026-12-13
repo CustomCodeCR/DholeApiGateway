@@ -1,3 +1,7 @@
+## [2.2.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 34: issue the Config-specific route inventory scope in addition to Auth; retain legacy scope only for unmigrated service catalogs. Synchronize candidate service versions.
+
 ## [2.1.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Issue a dedicated Auth route inventory capability to the fixed discovery machine identity. Keep other service inventories on their existing technical credential until coordinated migration. Administrative permissions and public API-key contracts remain unchanged.

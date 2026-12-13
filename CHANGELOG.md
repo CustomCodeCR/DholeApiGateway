@@ -1,3 +1,7 @@
+## [2.14.48] - 2026-12-13
+
+- Synchronize Web master reconciliation and ecosystem candidate 7.0.20. CI, authenticated staging and formal gates remain pending.
+
 ## [2.14.47] - 2026-12-13
 
 - Synchronize Pricing 4.0.1 production reconciliation, dedicated Reports credential and exact-image deployment safeguards. CI and authenticated staging remain pending.

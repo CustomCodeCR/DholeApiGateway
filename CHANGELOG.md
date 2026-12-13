@@ -1,3 +1,7 @@
+## [2.14.40] - 2026-12-13 (reconciliation candidate)
+
+- Synchronize ecosystem 7.0.12, Content 4.0.1 and Integrations 1.0.2 master reconciliation. Metadata only; CI, scope reconciliation and staging remain pending.
+
 ## [2.14.39] - 2026-12-13 (reconciliation candidate)
 
 - Synchronize ecosystem 7.0.11 and AI/DataExtraction 5.0.1 master reconciliation. Metadata only; CI, scope reconciliation and staging remain pending.

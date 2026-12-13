@@ -1,3 +1,7 @@
+## [2.14.49] - 2026-12-13
+
+- Allow bounded 128 KiB total request headers for granular-scope JWTs in HTTP/1 and HTTP/2 without relaxing signature, scope, lifetime or rate-limit checks. CI and staging pending.
+
 ## [2.14.48] - 2026-12-13
 
 - Synchronize Web master reconciliation and ecosystem candidate 7.0.20. CI, authenticated staging and formal gates remain pending.

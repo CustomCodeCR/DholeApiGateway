@@ -67,6 +67,7 @@ public sealed class SystemAccessMiddleware(RequestDelegate next,
                 await next(context);
                 return;
             }
+            logger.LogWarning("Delegated system access for {System} returned HTTP {StatusCode}; trace {TraceId}", system, (int)response.StatusCode, context.TraceIdentifier);
             if (response.StatusCode == HttpStatusCode.Unauthorized)
                 await Deny(context, 401, "Auth.SessionInvalid");
             else if (response.StatusCode == HttpStatusCode.Forbidden)
@@ -84,6 +85,12 @@ public sealed class SystemAccessMiddleware(RequestDelegate next,
     private static async Task Deny(HttpContext context, int status, string code)
     {
         context.Response.StatusCode = status;
-        await context.Response.WriteAsJsonAsync(new { code, traceId = context.TraceIdentifier });
+        var message = status switch
+        {
+            401 => "La sesión no es válida o expiró.",
+            403 => "No tiene acceso al sistema solicitado.",
+            _ => "No fue posible verificar el acceso al sistema con Auth. Intente nuevamente o contacte a soporte."
+        };
+        await context.Response.WriteAsJsonAsync(new { code, message, traceId = context.TraceIdentifier });
     }
 }

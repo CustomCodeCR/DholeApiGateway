@@ -1,3 +1,7 @@
+## [2.14.50] - 2026-12-13
+
+- Record sanitized upstream authorization failure status, preserve trace IDs and explicit session/system authorization outcomes, and synchronize the candidate service version registry for uniform 128 KiB request header support. No authorization bypass. CI/staging pending.
+
 ## [2.14.49] - 2026-12-13
 
 - Allow bounded 128 KiB total request headers for granular-scope JWTs in HTTP/1 and HTTP/2 without relaxing signature, scope, lifetime or rate-limit checks. CI and staging pending.

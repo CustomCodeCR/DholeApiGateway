@@ -1,3 +1,7 @@
+## [2.14.4] - 2026-12-12 (partial candidate; not deployable)
+
+- Synchronize Analytics 1.1.0 and Auth 3.11.1 after endpoint scope segregation and migration deduplication. No proxy contract changes.
+
 ## [2.14.3] - 2026-12-12 (partial candidate; not deployable)
 
 - Synchronize Auth 3.10.1 after fresh administrator initialization fix.

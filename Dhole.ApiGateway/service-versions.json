@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "6.1.0",
+  "ecosystemVersion": "6.2.0",
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "2.14.26",
+      "version": "2.14.27",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
       "key": "auth",
       "component": "DholeAuthService",
-      "version": "3.47.0",
+      "version": "3.48.0",
       "repository": "CustomCodeCR/DholeAuthService"
     },
     {
@@ -56,7 +56,7 @@
     {
       "key": "ai",
       "component": "DholeAIService",
-      "version": "3.0.0",
+      "version": "4.0.0",
       "repository": "CustomCodeCR/DholeAIService"
     },
     {
@@ -98,13 +98,13 @@
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "6.1.0",
+      "version": "6.2.0",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "6.1.0",
+      "version": "6.2.0",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {

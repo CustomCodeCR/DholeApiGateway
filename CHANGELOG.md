@@ -1,3 +1,7 @@
+## [2.14.27] - 2026-12-13 (candidate batch 92)
+
+- Synchronize the coordinated AI, Auth, Web and System candidate versions; no proxy or transport changes.
+
 ## [2.14.26] - 2026-12-13 (candidate batch 91)
 
 - Reconcile the service version inventory with current coordinated candidate branches. No proxy or realtime transport change. CI and staging pending.

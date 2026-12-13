@@ -1,3 +1,7 @@
+## [2.14.36] - 2026-12-13 (reconciliation candidate)
+
+- Synchronize ecosystem 7.0.8 and Agent 2.4.1 production safeguard reconciliation. Metadata only; coordinated CI, scope reconciliation and staging remain pending.
+
 ## [2.14.35] - 2026-12-13 (candidate version coordination)
 
 - Synchronize service registry with candidate ecosystem 7.0.7, including Dynamics dependency correction and Web regression validation. No route or policy changes. CI and staging pending.

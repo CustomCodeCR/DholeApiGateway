@@ -1,3 +1,7 @@
+## [2.14.2] - 2026-12-12 (partial candidate; not deployable)
+
+- Synchronize Integrations API/worker 1.0.1 and Auth 3.10.0 with the granular webhook scopes candidate; preserve existing proxy and public OAuth ingress routing.
+
 ## [2.14.1] - 2026-12-12 (partial candidate; not deployable)
 
 - Synchronize Analytics 1.0.1 integration smoke candidate version; no additional routes or permissions changed.

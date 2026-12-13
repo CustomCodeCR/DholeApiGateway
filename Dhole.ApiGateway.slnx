@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="Dhole.ApiGateway/Dhole.ApiGateway.csproj" />
+  <Project Path="tests/Dhole.ApiGateway.Authorization.Tests/Dhole.ApiGateway.Authorization.Tests.csproj" />
 </Solution>

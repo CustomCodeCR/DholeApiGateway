@@ -1,3 +1,7 @@
+## [2.14.28] - 2026-12-13 (candidate batch 93)
+
+- Synchronize the coordinated AI, Reports, Auth, Web and System candidate versions; no proxy or transport changes.
+
 ## [2.14.27] - 2026-12-13 (candidate batch 92)
 
 - Synchronize the coordinated AI, Auth, Web and System candidate versions; no proxy or transport changes.

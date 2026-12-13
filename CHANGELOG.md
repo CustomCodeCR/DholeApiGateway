@@ -1,3 +1,7 @@
+## [2.14.34] - 2026-12-13 (candidate CI correction)
+
+- Synchronize global version 7.0.3 following Web build correction. No proxy or runtime routing changes.
+
 ## [2.14.33] - 2026-12-13 (candidate CI correction)
 
 - Align candidate Web and System version policy with ecosystem 7.0.2. No proxy or runtime routing changes.

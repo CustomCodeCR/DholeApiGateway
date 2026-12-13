@@ -1,3 +1,7 @@
+## [2.14.21] - 2026-12-13 (candidate batch 63)
+
+- Synchronize Auth 3.22.1 cumulative migration test corrections; no proxy changes. Previous Gateway 2.14.20 version and build CI passed; new candidate CI pending.
+
 ## [2.14.20] - 2026-12-13 (candidate batch 63)
 
 - Synchronize candidate Pricing 2.2.0 and Auth 3.22.0 for the 30 granular endpoint scopes; no proxy or token-issuance changes. CI and staging pending.

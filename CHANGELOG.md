@@ -1,3 +1,7 @@
+## [2.14.42] - 2026-12-13 (reconciliation candidate)
+
+- Synchronize ecosystem 7.0.14, Auth 3.50.1 and GalagoWeb 1.1.3 reconciliations. Metadata only; CI and staging remain pending.
+
 ## [2.14.41] - 2026-12-13 (reconciliation candidate)
 
 - Reconcile master exact-image deployment, exclusive lease, sanitized third-party diagnostics and SLO; preserve candidate environment-specific staging, granular route discovery, monitoring scopes, Analytics and dedicated webhook routing (production ingress remains disabled at owner). Synchronize global 7.0.13 registry. CI and coordinated staging pending.

@@ -33,6 +33,7 @@ public static class ThirdPartyRouteDiscovery
         "auditlogs" => "dhole.auditlogs.internal.third-party-route-catalog.view",
         "content" => "dhole.content.internal.third-party-route-catalog.view",
         "data-extraction" => "dhole.data-extraction.internal.third-party-route-catalog.view",
+        "ai" => "dhole.ai.internal.third-party-route-catalog.view",
         _ => "integrations.thirdparty.manage"
     };
 

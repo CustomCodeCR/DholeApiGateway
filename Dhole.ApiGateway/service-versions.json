@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.0.8",
+  "ecosystemVersion": "7.0.9",
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "2.14.36",
+      "version": "2.14.37",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
@@ -38,7 +38,7 @@
     {
       "key": "auditlogs",
       "component": "DholeAuditLogsService",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "repository": "CustomCodeCR/DholeAuditLogsService"
     },
     {
@@ -86,7 +86,7 @@
     {
       "key": "storage",
       "component": "DholeStorageService",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "repository": "CustomCodeCR/DholeStorageService"
     },
     {
@@ -98,13 +98,13 @@
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "7.0.8",
+      "version": "7.0.9",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "7.0.8",
+      "version": "7.0.9",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {

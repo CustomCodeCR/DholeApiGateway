@@ -1,3 +1,7 @@
+## [2.11.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 43: issue DataExtraction-specific route inventory machine scope for the configured data-extraction service key, alongside ten migrated services; retain legacy for unmigrated catalogs and synchronize candidate versions.
+
 ## [2.10.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Batch 42: issue Content-specific route inventory machine scope alongside nine previously migrated services; retain legacy only for unmigrated catalogs and synchronize candidate versions.

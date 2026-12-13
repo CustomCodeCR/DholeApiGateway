@@ -26,7 +26,9 @@ public sealed class RouteInventoryScopeTests
     [InlineData("AUDITLOGS", "dhole.auditlogs.internal.third-party-route-catalog.view")]
     [InlineData("content", "dhole.content.internal.third-party-route-catalog.view")]
     [InlineData("CONTENT", "dhole.content.internal.third-party-route-catalog.view")]
-    [InlineData("dataextraction", "integrations.thirdparty.manage")]
+    [InlineData("data-extraction", "dhole.data-extraction.internal.third-party-route-catalog.view")]
+    [InlineData("DATA-EXTRACTION", "dhole.data-extraction.internal.third-party-route-catalog.view")]
+    [InlineData("ai", "integrations.thirdparty.manage")]
     public void IssuesOnlyTargetInventoryCapability(string service, string expected) =>
         Assert.Equal(expected, ThirdPartyRouteDiscovery.InventoryScope(service));
 }

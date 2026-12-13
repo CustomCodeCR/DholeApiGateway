@@ -3,14 +3,17 @@ name: Deploy Dhole API Gateway - Production
 on:
   push:
     branches: [master]
+  pull_request:
+    branches: [master]
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: write
   packages: read
 
 concurrency:
-  group: dhole-api-gateway-production
+  group: dhole-api-gateway-production-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
   cancel-in-progress: false
 
 env:
@@ -20,7 +23,42 @@ env:
   COMPOSE_PROJECT: dhole
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          SHA_TAG="${GITHUB_SHA::12}"
+          docker build --pull \
+            --build-arg GITHUB_ACTOR="$GITHUB_ACTOR" \
+            --secret id=github_token,env=GITHUB_TOKEN \
+            -f Dhole.ApiGateway/Dockerfile \
+            -t dhole/api-gateway:latest \
+            -t "dhole/api-gateway:$SHA_TAG" \
+            .
+      - name: Export exact production image
+        run: |
+          set -euo pipefail
+          mkdir -p image-bundle
+          docker save "dhole/api-gateway:${GITHUB_SHA::12}" | gzip -1 > image-bundle/images.tar.gz
+          (cd image-bundle && sha256sum images.tar.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gateway-production-images-${{ github.sha }}-${{ github.run_id }}
+          path: image-bundle/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+          overwrite: true
   deploy:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: build
     runs-on: dhole-production
 
     steps:
@@ -62,6 +100,10 @@ jobs:
           echo "::error::Host deployment lease unavailable; no deployment performed"
           kill "$keeper" 2>/dev/null || true
           exit 1
+      - name: Record deploy start
+        run: |
+          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
+          echo "DHOLE_DEPLOY_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Checkout service
         uses: actions/checkout@v4
 
@@ -87,22 +129,37 @@ jobs:
           test -r "$COMPOSE_FILE"
           docker compose --env-file "$DHOLE_ENV_FILE" -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" config -q
 
-      - name: Build image
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download exact production image
+        id: artifact_download
+        uses: actions/download-artifact@v4
+        timeout-minutes: 1
+        continue-on-error: true
+        with:
+          name: gateway-production-images-${{ github.sha }}-${{ github.run_id }}
+          path: image-bundle
+      - name: Clear partial artifact before retry
+        if: ${{ !cancelled() && steps.artifact_download.outcome != 'success' }}
+        run: |
+          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
+          rm -rf image-bundle
+      - name: Retry exact production image download
+        if: ${{ !cancelled() && steps.artifact_download.outcome != 'success' }}
+        uses: actions/download-artifact@v4
+        timeout-minutes: 1
+        with:
+          name: gateway-production-images-${{ github.sha }}-${{ github.run_id }}
+          path: image-bundle
+      - name: Load verified production image
         run: |
           [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
           set -euo pipefail
-          SHA_TAG="${GITHUB_SHA::12}"
-          docker build --pull \
-            --build-arg GITHUB_ACTOR="$GITHUB_ACTOR" \
-            --secret id=github_token,env=GITHUB_TOKEN \
-            -f Dhole.ApiGateway/Dockerfile \
-            -t dhole/api-gateway:latest \
-            -t "dhole/api-gateway:$SHA_TAG" \
-            .
-
+          (cd image-bundle && sha256sum -c SHA256SUMS)
+          docker load -i image-bundle/images.tar.gz
+          exact="dhole/api-gateway:${GITHUB_SHA::12}"
+          docker image inspect "$exact" >/dev/null
+          docker tag "$exact" dhole/api-gateway:latest
+          test "$(docker image inspect -f '{{.Id}}' dhole/api-gateway:latest)" = "$(docker image inspect -f '{{.Id}}' "$exact")"
+          rm -rf image-bundle
       - name: Deploy API Gateway
         shell: bash
         run: |
@@ -111,3 +168,53 @@ jobs:
           docker compose --env-file "$DHOLE_ENV_FILE" -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" up -d --no-deps --force-recreate --pull never api-gateway
           docker compose --env-file "$DHOLE_ENV_FILE" -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" ps api-gateway
 
+      - name: Diagnose third-party storage after deployment (no secrets)
+        shell: bash
+        run: |
+          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
+          set -euo pipefail
+          ID="$(docker compose --env-file "$DHOLE_ENV_FILE" -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" ps -q api-gateway)"
+          if [[ -z "$ID" ]]; then
+            echo "Gateway container is missing"
+            exit 1
+          fi
+          LOG="$(docker logs --since 20m "$ID" 2>&1 || true)"
+          if grep -q 'Third-party migration failed\|Third-party storage migration failed' <<< "$LOG"; then
+            echo "::warning::Third-party database migration failed on master. Diagnosing SQLSTATE and exception type."
+          else
+            echo "No third-party migration failure was found in the most recent container logs."
+          fi
+          for code in 28P01 3D000 42501 42P07 42P06 42P01 23505 55006 57P03 08001 08006; do
+            if grep -q "$code" <<< "$LOG"; then
+              echo "PostgreSQL SQLSTATE: $code"
+            fi
+          done
+          if grep -q 'Npgsql.PostgresException' <<< "$LOG"; then echo "Exception: Npgsql.PostgresException"; fi
+          if grep -q 'Npgsql.NpgsqlException' <<< "$LOG"; then echo "Exception: Npgsql.NpgsqlException"; fi
+          if grep -q 'SocketException' <<< "$LOG"; then echo "Exception: SocketException"; fi
+          if grep -q 'TimeoutException\|Timeout during' <<< "$LOG"; then echo "Exception: timeout"; fi
+          if grep -q 'role .* does not exist' <<< "$LOG"; then echo "PostgreSQL role missing"; fi
+          if grep -q 'database .* does not exist' <<< "$LOG"; then echo "PostgreSQL database missing"; fi
+          if grep -q 'relation .* already exists' <<< "$LOG"; then echo "PostgreSQL table conflict"; fi
+          if grep -q 'password authentication failed' <<< "$LOG"; then echo "PostgreSQL authentication error"; fi
+          if grep -q 'permission denied' <<< "$LOG"; then echo "PostgreSQL permission denied"; fi
+      - name: Record 300 second deployment SLO
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_RESULT: ${{ job.status }}
+        shell: bash
+        run: |
+          set -eu
+          now=$(date +%s)
+          created=$(curl -fsS --max-time 5 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" | python3 -c 'import json,sys; print(json.load(sys.stdin)["created_at"])' 2>/dev/null || true)
+          if [[ -n "$created" ]]; then
+            elapsed=$((now - $(date -d "$created" +%s)))
+            scope="workflow (includes queue)"
+          else
+            elapsed=$((now - ${DHOLE_DEPLOY_STARTED:-$now}))
+            scope="job only (workflow timestamp unavailable)"
+          fi
+          printf '### Deployment SLO\n- Result: %s\n- Elapsed: %ss (%s)\n- Target: <300s\n' "$JOB_RESULT" "$elapsed" "$scope" >> "$GITHUB_STEP_SUMMARY"
+          if (( elapsed >= 300 )); then echo "::warning::Deployment SLO exceeded: ${elapsed}s"; fi

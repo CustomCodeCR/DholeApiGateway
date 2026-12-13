@@ -47,7 +47,6 @@ public sealed class ThirdPartyModuleReadiness
 
 public static class ThirdPartyApiEndpoints
 {
-    private const string Manage = "integrations.thirdparty.manage";
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private static readonly Regex Slug = new("^[a-z][a-z0-9-]{2,63}$", RegexOptions.Compiled);
     private static readonly Regex Field = new("^[a-zA-Z][a-zA-Z0-9_]{0,79}$", RegexOptions.Compiled);
@@ -79,21 +78,21 @@ public static class ThirdPartyApiEndpoints
         var admin = app.MapGroup("/api/integrations/third-party").RequireAuthorization();
 
         admin.MapGet("/status", (HttpContext ctx, ThirdPartyModuleReadiness status) =>
-            Authorized(ctx)
+            Authorized(ctx, "dhole.gateway.third-party.status.view")
                 ? Results.Ok(new { routesRegistered = true, storageReady = status.StorageReady, message = status.Message })
                 : Results.Forbid());
 
         admin.MapGet("/catalog", (HttpContext ctx, IConfiguration cfg) =>
-            Authorized(ctx) ? Results.Ok(Targets(cfg)) : Results.Forbid());
+            Authorized(ctx, "dhole.gateway.third-party.catalog.view") ? Results.Ok(Targets(cfg)) : Results.Forbid());
 
         // Read-only inventory: all registered Gateway service prefixes, not only Pricing/Config.
         admin.MapGet("/services", (HttpContext ctx, IOptions<GatewayOptions> gateway) =>
-            Authorized(ctx) ? Results.Ok(ThirdPartyRouteDiscovery.Services(gateway.Value)) : Results.Forbid());
+            Authorized(ctx, "dhole.gateway.third-party.services.view") ? Results.Ok(ThirdPartyRouteDiscovery.Services(gateway.Value)) : Results.Forbid());
 
         admin.MapGet("/discover/{service}", async (HttpContext ctx, string service, IConfiguration cfg,
             IOptions<GatewayOptions> gateway, IHttpClientFactory clients, ITokenService issuer) =>
         {
-            if (!Authorized(ctx)) return Results.Forbid();
+            if (!Authorized(ctx, "dhole.gateway.third-party.routes.discover")) return Results.Forbid();
             // Use a fresh, narrowly-scoped machine identity for this metadata-only
             // operation. Never forward the administrator's user session downstream.
             var catalogToken = issuer.CreateToken(new TokenRequest
@@ -101,7 +100,12 @@ public static class ThirdPartyApiEndpoints
                 UserId = "31b0f3f4-9187-4667-b85c-b871ce6399ab",
                 UserName = "dhole-route-discovery",
                 UserType = "service",
-                Scopes = ["integrations.thirdparty.manage"],
+                Scopes = [ThirdPartyRouteDiscovery.InventoryScope(service)],
+                ExtraClaims = new Dictionary<string, string>
+                {
+                    ["integration_source"] = "dhole-route-discovery",
+                    ["integration_target"] = service.ToLowerInvariant(),
+                },
             });
             return Results.Ok(await ThirdPartyRouteDiscovery.DiscoverAsync(
                 service, cfg, gateway.Value, clients, "Bearer " + catalogToken, ctx.RequestAborted));
@@ -110,7 +114,7 @@ public static class ThirdPartyApiEndpoints
         admin.MapPost("/resolve", (HttpContext ctx, IConfiguration cfg, IOptions<GatewayOptions> gateway,
             RouteSelectionRequest selection) =>
         {
-            if (!Authorized(ctx)) return Results.Forbid();
+            if (!Authorized(ctx, "dhole.gateway.third-party.routes.resolve")) return Results.Forbid();
             var target = ThirdPartyRouteDiscovery.Resolve(selection, cfg, gateway.Value);
             return target is null
                 ? Results.BadRequest(new { message = "Ruta no válida o servicio sin conexión registrada en Gateway." })
@@ -119,7 +123,7 @@ public static class ThirdPartyApiEndpoints
 
         admin.MapGet("/endpoints", async (HttpContext ctx, IConfiguration cfg) =>
         {
-            if (!Authorized(ctx)) return Results.Forbid();
+            if (!Authorized(ctx, "dhole.gateway.third-party.endpoints.view")) return Results.Forbid();
             await using var db = await Open(cfg, ctx.RequestAborted);
             await using var cmd = new NpgsqlCommand(
                 "select document::text from integrations.public_endpoints order by slug", db);
@@ -132,7 +136,7 @@ public static class ThirdPartyApiEndpoints
 
         admin.MapPost("/endpoints", async (HttpContext ctx, IConfiguration cfg, IOptions<GatewayOptions> gateway, PublishedEndpoint input) =>
         {
-            if (!Authorized(ctx)) return Results.Forbid();
+            if (!Authorized(ctx, "dhole.gateway.third-party.endpoints.create")) return Results.Forbid();
             var definition = input with { Id = Guid.NewGuid(), Enabled = false };
             var error = Validate(definition, cfg, gateway.Value);
             if (error is not null) return Results.BadRequest(new { message = error });
@@ -146,7 +150,7 @@ public static class ThirdPartyApiEndpoints
 
         admin.MapPut("/endpoints/{id:guid}", async (HttpContext ctx, IConfiguration cfg, IOptions<GatewayOptions> gateway, Guid id, PublishedEndpoint input) =>
         {
-            if (!Authorized(ctx)) return Results.Forbid();
+            if (!Authorized(ctx, "dhole.gateway.third-party.endpoints.edit")) return Results.Forbid();
             var definition = input with { Id = id };
             var error = Validate(definition, cfg, gateway.Value);
             if (error is not null) return Results.BadRequest(new { message = error });
@@ -185,7 +189,7 @@ public static class ThirdPartyApiEndpoints
 
         admin.MapGet("/endpoints/{id:guid}/keys", async (HttpContext ctx, IConfiguration cfg, Guid id) =>
         {
-            if (!Authorized(ctx)) return Results.Forbid();
+            if (!Authorized(ctx, "dhole.gateway.third-party.endpoint-keys.view")) return Results.Forbid();
             await using var db = await Open(cfg, ctx.RequestAborted);
             await using var cmd = new NpgsqlCommand(
                 "select k.id,k.label,k.prefix,k.active,k.expires_at,k.max_per_minute,k.created_at,k.last_used_at from integrations.public_keys k join integrations.public_key_endpoints l on l.key_id=k.id where l.endpoint_id=@id order by k.created_at desc", db);
@@ -203,7 +207,7 @@ public static class ThirdPartyApiEndpoints
 
         admin.MapPost("/endpoints/{id:guid}/keys", async (HttpContext ctx, IConfiguration cfg, Guid id, IssueKeyRequest request) =>
         {
-            if (!Authorized(ctx)) return Results.Forbid();
+            if (!Authorized(ctx, "dhole.gateway.third-party.endpoint-keys.create")) return Results.Forbid();
             if (string.IsNullOrWhiteSpace(request.Label) || request.Label.Length > 100 ||
                 request.ExpiresInDays is < 1 or > 365 || request.MaxRequestsPerMinute is < 1 or > 300)
                 return Results.BadRequest(new { message = "Nombre, vencimiento o límite inválido." });
@@ -244,7 +248,7 @@ public static class ThirdPartyApiEndpoints
         // Keys belong to the consuming application, not to an API route.
         admin.MapGet("/keys", async (HttpContext ctx, IConfiguration cfg) =>
         {
-            if (!Authorized(ctx)) return Results.Forbid();
+            if (!Authorized(ctx, "dhole.gateway.third-party.keys.view")) return Results.Forbid();
             await using var db = await Open(cfg, ctx.RequestAborted);
             await using var cmd = new NpgsqlCommand("""
                 select k.id,k.label,k.prefix,k.active,k.expires_at,k.max_per_minute,
@@ -268,7 +272,7 @@ public static class ThirdPartyApiEndpoints
 
         admin.MapPost("/keys", async (HttpContext ctx, IConfiguration cfg, IssueKeyRequest request) =>
         {
-            if (!Authorized(ctx)) return Results.Forbid();
+            if (!Authorized(ctx, "dhole.gateway.third-party.keys.create")) return Results.Forbid();
             if (string.IsNullOrWhiteSpace(request.Label) || request.Label.Length > 100 ||
                 request.ExpiresInDays is < 1 or > 365 || request.MaxRequestsPerMinute is < 1 or > 300)
                 return Results.BadRequest(new { message = "Nombre, vencimiento o cuota inválidos." });
@@ -292,7 +296,7 @@ public static class ThirdPartyApiEndpoints
         admin.MapPut("/keys/{id:guid}/endpoints",
             async (HttpContext ctx, IConfiguration cfg, Guid id, KeyEndpointLinksRequest request) =>
         {
-            if (!Authorized(ctx)) return Results.Forbid();
+            if (!Authorized(ctx, "dhole.gateway.third-party.keys.assign-endpoints")) return Results.Forbid();
             if (request.EndpointIds is null || request.EndpointIds.Length > 100 ||
                 request.EndpointIds.Distinct().Count() != request.EndpointIds.Length)
                 return Results.BadRequest(new { message = "Seleccioná hasta 100 APIs distintas." });
@@ -333,7 +337,7 @@ public static class ThirdPartyApiEndpoints
 
         admin.MapDelete("/keys/{id:guid}", async (HttpContext ctx, IConfiguration cfg, Guid id) =>
         {
-            if (!Authorized(ctx)) return Results.Forbid();
+            if (!Authorized(ctx, "dhole.gateway.third-party.keys.revoke")) return Results.Forbid();
             await using var db = await Open(cfg, ctx.RequestAborted);
             await using var cmd = new NpgsqlCommand("update integrations.public_keys set active=false where id=@id", db);
             cmd.Parameters.AddWithValue("id", id);
@@ -345,7 +349,7 @@ public static class ThirdPartyApiEndpoints
         admin.MapPost("/preview", async (HttpContext ctx, IConfiguration cfg,
             IOptions<GatewayOptions> gateway, IHttpClientFactory clients, PreviewRequest request) =>
         {
-            if (!Authorized(ctx)) return Results.Forbid();
+            if (!Authorized(ctx, "dhole.gateway.third-party.preview.execute")) return Results.Forbid();
             if (request.Endpoint is null)
                 return Results.BadRequest(new { message = "Falta el contrato de la API." });
             var definition = request.Endpoint with { Enabled = false };
@@ -966,12 +970,12 @@ public static class ThirdPartyApiEndpoints
         cmd.Parameters.Add(new NpgsqlParameter("doc", NpgsqlDbType.Jsonb) { Value = JsonSerializer.Serialize(definition, Json) });
     }
 
-    private static bool Authorized(HttpContext ctx)
+    private static bool Authorized(HttpContext ctx, string requiredScope)
     {
         if (ctx.User.Identity?.IsAuthenticated != true) return false;
         return ctx.User.Claims.Where(c => c.Type is "scope" or "scp" or "scopes")
             .SelectMany(c => c.Value.Split([' ', ',', ';'], StringSplitOptions.RemoveEmptyEntries))
-            .Contains(Manage, StringComparer.OrdinalIgnoreCase);
+            .Contains(requiredScope, StringComparer.OrdinalIgnoreCase);
     }
 
     private static string Sha(string value) =>

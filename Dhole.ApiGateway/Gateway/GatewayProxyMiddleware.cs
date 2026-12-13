@@ -57,7 +57,7 @@ public sealed class GatewayProxyMiddleware(
         var gatewayOptions = options.Value;
         var route = gatewayOptions
             .Routes.OrderByDescending(x => x.Prefix.Length)
-            .FirstOrDefault(x => path.StartsWith(x.Prefix, StringComparison.OrdinalIgnoreCase));
+            .FirstOrDefault(x => GatewayRealtimeAuthorization.MatchesPrefix(context.Request.Path, x.Prefix));
 
         if (route is null)
         {
@@ -74,12 +74,24 @@ public sealed class GatewayProxyMiddleware(
         }
 
         var targetUri = BuildTargetUri(context, route);
+        var target = new Uri(targetUri, UriKind.Absolute);
+        var required = GatewayRealtimeAuthorization.RequiredScope(context.Request.Method, target.AbsolutePath);
+        if (required is not null && !GatewayRealtimeAuthorization.HasScope(context.User, required))
+        {
+            var authenticated = context.User.Identity?.IsAuthenticated == true;
+            context.Response.StatusCode = authenticated ? StatusCodes.Status403Forbidden : StatusCodes.Status401Unauthorized;
+            if (!authenticated) context.Response.Headers.WWWAuthenticate = "Bearer";
+            await context.Response.WriteAsJsonAsync(new { code = "Gateway.RealtimeScopeRequired", traceId = context.TraceIdentifier });
+            return;
+        }
+        // Never emit query values (tickets, connection IDs, legacy bearer tokens or customer data) in proxy logs.
+        var safeTarget = target.GetLeftPart(UriPartial.Path);
 
         logger.LogInformation(
             "Gateway forwarding {Method} {Path} to {TargetUri} with timeout {TimeoutSeconds}s",
             context.Request.Method,
             context.Request.Path,
-            path.StartsWith("/api/webhooks/", StringComparison.OrdinalIgnoreCase) ? new Uri(targetUri).GetLeftPart(UriPartial.Path) : targetUri,
+            safeTarget,
             timeoutSeconds
         );
 
@@ -129,9 +141,9 @@ public sealed class GatewayProxyMiddleware(
         catch (HttpRequestException exception)
         {
             logger.LogError(
-                exception,
-                "Gateway could not reach destination {TargetUri}",
-                path.StartsWith("/api/webhooks/", StringComparison.OrdinalIgnoreCase) ? new Uri(targetUri).GetLeftPart(UriPartial.Path) : targetUri
+                "Gateway could not reach destination {TargetUri}; error {ErrorType}",
+                safeTarget,
+                exception.GetType().Name
             );
 
             if (!context.Response.HasStarted)

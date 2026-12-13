@@ -405,7 +405,7 @@ app.MapGet("/health", () => Results.Ok(CreateGatewayHealthResponse())).AllowAnon
 // Only monitoring operators may read the sanitized host observer snapshot.
 app.MapGet("/api/monitoring/status", async Task<IResult> (HttpContext context, IConfiguration config, CancellationToken ct) =>
 {
-    if (!MonitoringSnapshot.CanRead(context.User))
+    if (!MonitoringSnapshot.CanAccess(context.User, MonitoringSnapshot.StatusView))
         return Results.Forbid();
     context.Response.Headers["Cache-Control"] = "no-store, no-cache";
     var snapshot = await MonitoringSnapshot.ReadAsync(
@@ -419,7 +419,7 @@ app.MapGet("/api/monitoring/status", async Task<IResult> (HttpContext context, I
 
 app.MapGet("/api/monitoring/subscriptions/me", async Task<IResult> (HttpContext context, MonitoringSubscriptions subscriptions, CancellationToken ct) =>
 {
-    if (!MonitoringSnapshot.CanRead(context.User) || MonitoringSubscriptions.UserId(context.User) is not { } userId)
+    if (!MonitoringSnapshot.CanAccess(context.User, MonitoringSnapshot.SubscriptionView) || MonitoringSubscriptions.UserId(context.User) is not { } userId)
         return Results.Forbid();
     try
     {
@@ -433,7 +433,7 @@ app.MapGet("/api/monitoring/subscriptions/me", async Task<IResult> (HttpContext 
 }).RequireAuthorization();
 app.MapPut("/api/monitoring/subscriptions/me", async Task<IResult> (MonitoringSubscriptionRequest request, HttpContext context, MonitoringSubscriptions subscriptions, CancellationToken ct) =>
 {
-    if (!MonitoringSnapshot.CanRead(context.User) || MonitoringSubscriptions.UserId(context.User) is not { } userId)
+    if (!MonitoringSnapshot.CanAccess(context.User, MonitoringSnapshot.SubscriptionEdit) || MonitoringSubscriptions.UserId(context.User) is not { } userId)
         return Results.Forbid();
     try
     {

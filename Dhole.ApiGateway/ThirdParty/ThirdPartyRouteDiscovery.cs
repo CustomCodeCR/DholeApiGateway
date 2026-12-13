@@ -19,6 +19,26 @@ public static class ThirdPartyRouteDiscovery
     private static readonly Regex SafePath = new(@"^/api/[a-z0-9-]+(?:/[a-zA-Z0-9_.-]+|/\{[a-zA-Z][a-zA-Z0-9_]*(?::[a-zA-Z0-9()|_-]+)?\})*/?$", RegexOptions.Compiled);
     private static readonly Regex SafeService = new(@"^[a-z0-9-]{2,40}$", RegexOptions.Compiled);
 
+    // Migrated services have exact machine capabilities; other catalogs keep their existing technical contract.
+    public static string InventoryScope(string service) => service.ToLowerInvariant() switch
+    {
+        "auth" => "dhole.auth.internal.third-party-route-catalog.view",
+        "config" => "dhole.config.internal.third-party-route-catalog.view",
+        "pricing" => "dhole.pricing.internal.third-party-route-catalog.view",
+        "crm" => "dhole.crm.internal.third-party-route-catalog.view",
+        "operations" => "dhole.operations.internal.third-party-route-catalog.view",
+        "reports" => "dhole.reports.internal.third-party-route-catalog.view",
+        "storage" => "dhole.storage.internal.third-party-route-catalog.view",
+        "notifications" => "dhole.notifications.internal.third-party-route-catalog.view",
+        "auditlogs" => "dhole.auditlogs.internal.third-party-route-catalog.view",
+        "content" => "dhole.content.internal.third-party-route-catalog.view",
+        "data-extraction" => "dhole.data-extraction.internal.third-party-route-catalog.view",
+        "ai" => "dhole.ai.internal.third-party-route-catalog.view",
+        "agents" => "dhole.agent.internal.third-party-route-catalog.view",
+        "dynamics-connector" or "dynamics-admin" => "dhole.dynamics.internal.third-party-route-catalog.view",
+        _ => "integrations.thirdparty.manage"
+    };
+
     public static IReadOnlyList<DiscoveredService> Services(GatewayOptions gateway) =>
         gateway.Routes.Select(x => x.Prefix.TrimEnd('/'))
             .Where(prefix => Regex.IsMatch(prefix, @"^/api/[a-z0-9-]+$"))

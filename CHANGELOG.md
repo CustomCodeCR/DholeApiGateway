@@ -1,3 +1,259 @@
+## [2.14.48] - 2026-12-13
+
+- Synchronize Web master reconciliation and ecosystem candidate 7.0.20. CI, authenticated staging and formal gates remain pending.
+
+## [2.14.47] - 2026-12-13
+
+- Synchronize Pricing 4.0.1 production reconciliation, dedicated Reports credential and exact-image deployment safeguards. CI and authenticated staging remain pending.
+
+## [2.14.46] - 2026-12-13
+
+- Synchronize coordinated Operations 1.4.1 production exact-image reconciliation candidate; no staging or production promotion.
+
+## [2.14.45] - 2026-12-13
+
+- Synchronize coordinated System production safeguard reconciliation candidate; no staging or production promotion.
+
+## [2.14.44] - 2026-12-13
+
+- Correct release heading format and synchronize candidate versions for mandatory semantic-version validation.
+
+## [2.14.43] - 2026-12-13
+
+- Synchronize CRM 2.3.1 reconciliation candidate and ecosystem 7.0.15; CI and staging pending.
+
+## [2.14.42] - 2026-12-13 (reconciliation candidate)
+
+- Synchronize ecosystem 7.0.14, Auth 3.50.1 and GalagoWeb 1.1.3 reconciliations. Metadata only; CI and staging remain pending.
+
+## [2.14.41] - 2026-12-13 (reconciliation candidate)
+
+- Reconcile master exact-image deployment, exclusive lease, sanitized third-party diagnostics and SLO; preserve candidate environment-specific staging, granular route discovery, monitoring scopes, Analytics and dedicated webhook routing (production ingress remains disabled at owner). Synchronize global 7.0.13 registry. CI and coordinated staging pending.
+
+## [2.14.40] - 2026-12-13 (reconciliation candidate)
+
+- Synchronize ecosystem 7.0.12, Content 4.0.1 and Integrations 1.0.2 master reconciliation. Metadata only; CI, scope reconciliation and staging remain pending.
+
+## [2.14.39] - 2026-12-13 (reconciliation candidate)
+
+- Synchronize ecosystem 7.0.11 and AI/DataExtraction 5.0.1 master reconciliation. Metadata only; CI, scope reconciliation and staging remain pending.
+
+## [2.14.38] - 2026-12-13 (reconciliation candidate)
+
+- Synchronize ecosystem 7.0.10 and Reports/Dynamics 5.0.2 master reconciliation. Metadata only; CI, scope reconciliation and staging remain pending.
+
+## [2.14.37] - 2026-12-13 (reconciliation candidate)
+
+- Synchronize ecosystem 7.0.9, AuditLogs 2.1.1 and Storage 3.0.1 production reconciliation. Metadata only; coordinated CI, scope reconciliation and staging remain pending.
+
+## [2.14.36] - 2026-12-13 (reconciliation candidate)
+
+- Synchronize ecosystem 7.0.8 and Agent 2.4.1 production safeguard reconciliation. Metadata only; coordinated CI, scope reconciliation and staging remain pending.
+
+## [2.14.35] - 2026-12-13 (candidate version coordination)
+
+- Synchronize service registry with candidate ecosystem 7.0.7, including Dynamics dependency correction and Web regression validation. No route or policy changes. CI and staging pending.
+
+## [2.14.34] - 2026-12-13 (candidate CI correction)
+
+- Synchronize global version 7.0.3 following Web build correction. No proxy or runtime routing changes.
+
+## [2.14.33] - 2026-12-13 (candidate CI correction)
+
+- Align candidate Web and System version policy with ecosystem 7.0.2. No proxy or runtime routing changes.
+
+## [2.14.32] - 2026-12-13 (candidate reconciliation)
+
+- Align candidate Web and System versions after develop reconciliation. No proxy or runtime routing changes.
+
+## [2.14.31] - 2026-12-13 (candidate)
+
+- Reconcile Pricing and Reports machine authorization candidate component versions. No proxy or runtime routing changes.
+
+## [2.14.30] - 2026-12-13 (candidate batch 96)
+
+- Synchronize inventory with the endpoint reconciliation audit candidate. No routing or runtime authorization changes.
+
+## [2.14.29] - 2026-12-13 (candidate batch 94)
+
+- Synchronize candidate report, Auth and gateway versions; no routing or realtime changes.
+
+## [2.14.28] - 2026-12-13 (candidate batch 93)
+
+- Synchronize the coordinated AI, Reports, Auth, Web and System candidate versions; no proxy or transport changes.
+
+## [2.14.27] - 2026-12-13 (candidate batch 92)
+
+- Synchronize the coordinated AI, Auth, Web and System candidate versions; no proxy or transport changes.
+
+## [2.14.26] - 2026-12-13 (candidate batch 91)
+
+- Reconcile the service version inventory with current coordinated candidate branches. No proxy or realtime transport change. CI and staging pending.
+
+## [2.14.25] - 2026-12-13 (candidate batch 66)
+
+- Synchronize Auth 3.25.1 candidate test correction. No proxy changes.
+
+## [2.14.24] - 2026-12-13 (candidate batch 66)
+
+- Synchronize Operations 1.3.0 and Auth 3.25.0 candidate metadata. No proxy or event contract changes. CI and coordinated staging pending.
+
+## [2.14.23] - 2026-12-13 (candidate batch 65)
+
+- Synchronize CRM 2.3.0 and Auth 3.24.0 candidate metadata. No proxy or event contract changes. CI and coordinated staging pending.
+
+## [2.14.22] - 2026-12-13 (candidate batch 64)
+
+- Synchronize Dynamics 2.2.0 and Auth 3.23.0 candidate metadata; no changes to proxy or machine token issuance. CI and coordinated staging pending.
+
+## [2.14.21] - 2026-12-13 (candidate batch 63)
+
+- Synchronize Auth 3.22.1 cumulative migration test corrections; no proxy changes. Previous Gateway 2.14.20 version and build CI passed; new candidate CI pending.
+
+## [2.14.20] - 2026-12-13 (candidate batch 63)
+
+- Synchronize candidate Pricing 2.2.0 and Auth 3.22.0 for the 30 granular endpoint scopes; no proxy or token-issuance changes. CI and staging pending.
+
+## [2.14.19] - 2026-12-13 (candidate batch 62)
+
+- Synchronize Auth 3.21.2 test correction.
+
+## [2.14.18] - 2026-12-13 (candidate batch 62)
+
+- Synchronize Auth 3.21.1 catalog correction.
+
+## [2.14.17] - 2026-12-13 (candidate batch 62)
+
+- Synchronize Operations 1.2.0 and Auth 3.21.0 candidate metadata.
+
+## [2.14.16] - 2026-12-13 (candidate batch 61)
+
+- Synchronize Auth 3.20.0 and CRM 2.2.0 candidate service metadata.
+
+## [2.14.15] - 2026-12-13 (candidate batch 57)
+
+- Synchronize CRM 2.1.1 HTTP test reconciliation.
+
+## [2.14.14] - 2026-12-13 (candidate batch 57)
+
+- Synchronize CRM 2.1.0 and Auth 3.19.0 candidate versions; proxy and realtime contracts unchanged.
+
+## [2.14.13] - 2026-12-13 (candidate batch 56)
+
+- Synchronize Auth 3.18.1 test reconciliation.
+
+## [2.14.12] - 2026-12-13 (candidate batch 56)
+
+- Synchronize Operations 1.1.0 and Auth 3.18.0 candidate service versions; existing proxy and realtime transport unchanged.
+
+## [2.14.11] - 2026-12-13 (candidate batch 55)
+
+- Sync Pricing 2.1.0 and Auth 3.17.0 candidate versions; technical consumer scope review pending.
+
+## [2.14.10] - 2026-12-12 (candidate batch 54)
+
+- Synchronize Auth 3.16.1 candidate after catalog-test fix.
+
+## [2.14.9] - 2026-12-12 (candidate batch 54)
+
+- Synchronize Dynamics 2.1.0 and Auth 3.16.0 candidate registry; routing unchanged.
+
+## [2.14.8] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 53: synchronize Agent 2.4.0 and Auth 3.15.0 candidate registry; no routing or transport changes.
+
+## [2.14.7] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 52: synchronize Agent 2.3.0 and Auth 3.14.0 candidate version registry; no routing or transport changes.
+
+## [2.14.6] - 2026-12-12 (partial candidate; not deployable)
+
+- Synchronize Agent 2.2.0 and Auth 3.13.0 extraction scope candidate versions. No proxy contract changes.
+
+## [2.14.5] - 2026-12-12 (partial candidate; not deployable)
+
+- Synchronize Agent 2.1.1 and Auth 3.12.0 granular provider, definition and credential candidate versions. No proxy contract changes.
+
+## [2.14.4] - 2026-12-12 (partial candidate; not deployable)
+
+- Synchronize Analytics 1.1.0 and Auth 3.11.1 after endpoint scope segregation and migration deduplication. No proxy contract changes.
+
+## [2.14.3] - 2026-12-12 (partial candidate; not deployable)
+
+- Synchronize Auth 3.10.1 after fresh administrator initialization fix.
+
+## [2.14.2] - 2026-12-12 (partial candidate; not deployable)
+
+- Synchronize Integrations API/worker 1.0.1 and Auth 3.10.0 with the granular webhook scopes candidate; preserve existing proxy and public OAuth ingress routing.
+
+## [2.14.1] - 2026-12-12 (partial candidate; not deployable)
+
+- Synchronize Analytics 1.0.1 integration smoke candidate version; no additional routes or permissions changed.
+
+## [2.14.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Issue dedicated Dynamics route inventory capability for both registered Gateway aliases; synchronize Analytics, Dynamics and Auth candidate versions.
+
+## [2.13.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 45: issue Agent-specific route inventory machine scope for the registered agents prefix, alongside twelve migrated services; retain legacy for unmigrated catalogs and synchronize candidate versions.
+
+## [2.12.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 44: issue AI-specific route inventory machine scope alongside eleven migrated services; retain legacy for unmigrated catalogs and synchronize candidate versions.
+
+## [2.11.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 43: issue DataExtraction-specific route inventory machine scope for the configured data-extraction service key, alongside ten migrated services; retain legacy for unmigrated catalogs and synchronize candidate versions.
+
+## [2.10.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 42: issue Content-specific route inventory machine scope alongside nine previously migrated services; retain legacy only for unmigrated catalogs and synchronize candidate versions.
+
+## [2.9.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 41: issue AuditLogs-specific route inventory machine scope alongside eight previously migrated services; retain legacy only for unmigrated catalogs and synchronize candidate versions.
+
+## [2.8.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 40: issue Notifications-specific route inventory machine scope alongside seven previously migrated services; retain legacy only for unmigrated catalogs and synchronize candidate versions.
+
+## [2.7.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 39: issue Storage-specific route inventory machine scope alongside Auth, Config, Pricing, CRM, Operations and Reports; retain legacy only for unmigrated catalogs and synchronize candidate versions.
+
+## [2.6.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 38: issue Reports-specific route inventory machine scope alongside Auth, Config, Pricing, CRM and Operations; retain legacy only for unmigrated catalogs and synchronize candidate versions.
+
+## [2.5.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 37: issue the Operations-specific route inventory machine scope in addition to Auth, Config, Pricing and CRM; retain legacy only for unmigrated service catalogs and synchronize candidate versions.
+
+## [2.4.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 36: issue the CRM-specific route inventory machine scope in addition to Auth, Config and Pricing; retain legacy only for unmigrated service catalogs and synchronize candidate versions.
+
+## [2.3.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 35: issue Pricing-specific route inventory scope, preserving Auth/Config and compatibility for unmigrated catalogs; synchronize release candidate versions.
+
+## [2.2.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 34: issue the Config-specific route inventory scope in addition to Auth; retain legacy scope only for unmigrated service catalogs. Synchronize candidate service versions.
+
+## [2.1.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Issue a dedicated Auth route inventory capability to the fixed discovery machine identity. Keep other service inventories on their existing technical credential until coordinated migration. Administrative permissions and public API-key contracts remain unchanged.
+
+## [2.0.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Separate Operations realtime ticket issuance and event recovery at the Gateway edge; preserve owner ACL and WebSocket ticket redemption. Match route segment boundaries, redact proxy query logs and include dedicated authorization tests in candidate CI.
+
+- Require 15 independent third-party administration endpoint scopes. Preserve external API-key authorization, route discovery machine identity and preview restrictions; live UI test remains API-key authenticated.
+
+- Separate observer status and self-subscription read/update authorization. Require explicit endpoint scopes instead of legacy broad scope or role-name bypass; preserve identity and environment constraints. Public health/version probes, proxy policies, third-party and realtime contracts require coordinated review. Auth, Web, CI and staging required.
+
 ## [1.18.3] - 2026-12-07
 
 - Preserve original proxied request content headers and body for OAuth forms and JSON. Regression coverage; authorization and quotas unchanged.

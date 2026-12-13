@@ -1,3 +1,7 @@
+## [2.14.30] - 2026-12-13 (candidate batch 96)
+
+- Synchronize inventory with the endpoint reconciliation audit candidate. No routing or runtime authorization changes.
+
 ## [2.14.29] - 2026-12-13 (candidate batch 94)
 
 - Synchronize candidate report, Auth and gateway versions; no routing or realtime changes.

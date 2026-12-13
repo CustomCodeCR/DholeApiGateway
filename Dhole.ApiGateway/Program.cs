@@ -408,6 +408,12 @@ static object CreateGatewayHealthResponse() =>
 
 app.MapGet("/health", () => Results.Ok(CreateGatewayHealthResponse())).AllowAnonymous();
 
+// Subscription authorization remains independent of observer availability. The
+// same granular scope and delegated ERP access protect both the REST and Hub reads.
+app.MapGet("/api/monitoring/realtime-access", (HttpContext context) =>
+    MonitoringSnapshot.CanAccess(context.User, MonitoringSnapshot.StatusView)
+        ? (IResult)Results.Ok() : Results.Forbid()).RequireAuthorization();
+
 // Only monitoring operators may read the sanitized host observer snapshot.
 app.MapGet("/api/monitoring/status", async Task<IResult> (HttpContext context, IConfiguration config, CancellationToken ct) =>
 {

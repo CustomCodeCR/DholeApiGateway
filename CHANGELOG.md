@@ -1,3 +1,7 @@
+## [2.14.35] - 2026-12-13 (candidate version coordination)
+
+- Synchronize service registry with candidate ecosystem 7.0.7, including Dynamics dependency correction and Web regression validation. No route or policy changes. CI and staging pending.
+
 ## [2.14.34] - 2026-12-13 (candidate CI correction)
 
 - Synchronize global version 7.0.3 following Web build correction. No proxy or runtime routing changes.

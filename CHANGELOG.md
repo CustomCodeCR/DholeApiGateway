@@ -1,3 +1,7 @@
+## [2.14.20] - 2026-12-13 (candidate batch 63)
+
+- Synchronize candidate Pricing 2.2.0 and Auth 3.22.0 for the 30 granular endpoint scopes; no proxy or token-issuance changes. CI and staging pending.
+
 ## [2.14.19] - 2026-12-13 (candidate batch 62)
 
 - Synchronize Auth 3.21.2 test correction.

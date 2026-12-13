@@ -25,6 +25,7 @@ public static class ThirdPartyRouteDiscovery
         "auth" => "dhole.auth.internal.third-party-route-catalog.view",
         "config" => "dhole.config.internal.third-party-route-catalog.view",
         "pricing" => "dhole.pricing.internal.third-party-route-catalog.view",
+        "crm" => "dhole.crm.internal.third-party-route-catalog.view",
         _ => "integrations.thirdparty.manage"
     };
 

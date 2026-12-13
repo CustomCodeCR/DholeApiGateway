@@ -1,3 +1,7 @@
+## [2.14.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Issue dedicated Dynamics route inventory capability for both registered Gateway aliases; synchronize Analytics, Dynamics and Auth candidate versions.
+
 ## [2.13.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Batch 45: issue Agent-specific route inventory machine scope for the registered agents prefix, alongside twelve migrated services; retain legacy for unmigrated catalogs and synchronize candidate versions.

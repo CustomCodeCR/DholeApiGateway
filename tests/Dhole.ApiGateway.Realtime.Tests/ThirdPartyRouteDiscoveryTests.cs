@@ -35,7 +35,10 @@ public sealed class ThirdPartyRouteDiscoveryTests
     [InlineData("agents", "dhole.agent.internal.third-party-route-catalog.view")]
     [InlineData("AGENTS", "dhole.agent.internal.third-party-route-catalog.view")]
     [InlineData("agent", "integrations.thirdparty.manage")]
-    [InlineData("dynamics-connector", "integrations.thirdparty.manage")]
+    [InlineData("dynamics-connector", "dhole.dynamics.internal.third-party-route-catalog.view")]
+    [InlineData("dynamics-admin", "dhole.dynamics.internal.third-party-route-catalog.view")]
+    [InlineData("DYNAMICS-ADMIN", "dhole.dynamics.internal.third-party-route-catalog.view")]
+    [InlineData("dynamics", "integrations.thirdparty.manage")]
     public void InventoryCredentialsAreBoundToMigratedService(string service, string expected)
     {
         Assert.Equal(expected, ThirdPartyRouteDiscovery.InventoryScope(service));

@@ -35,6 +35,7 @@ public static class ThirdPartyRouteDiscovery
         "data-extraction" => "dhole.data-extraction.internal.third-party-route-catalog.view",
         "ai" => "dhole.ai.internal.third-party-route-catalog.view",
         "agents" => "dhole.agent.internal.third-party-route-catalog.view",
+        "dynamics-connector" or "dynamics-admin" => "dhole.dynamics.internal.third-party-route-catalog.view",
         _ => "integrations.thirdparty.manage"
     };
 

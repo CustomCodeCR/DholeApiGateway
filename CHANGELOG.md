@@ -1,3 +1,7 @@
+## [2.14.17] - 2026-12-13 (candidate batch 62)
+
+- Synchronize Operations 1.2.0 and Auth 3.21.0 candidate metadata.
+
 ## [2.14.16] - 2026-12-13 (candidate batch 61)
 
 - Synchronize Auth 3.20.0 and CRM 2.2.0 candidate service metadata.

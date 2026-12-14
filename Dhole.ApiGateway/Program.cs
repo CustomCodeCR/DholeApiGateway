@@ -139,7 +139,7 @@ builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
 {
     ["Gateway:HealthChecks:integrations"] = "http://integrations-api:8080"
 });
-// Explicit environment-specific origin. Never infer a staging website from production CORS defaults.
+// Explicit monitoring origin. Galago is a production-only public website; do not infer from CORS or forward user credentials.
 var galagoWebOrigin = builder.Configuration["COURIER_WEB_MONITOR_ORIGIN"]?.Trim();
 if (Uri.TryCreate(galagoWebOrigin, UriKind.Absolute, out var galagoWebUri) &&
     galagoWebUri.Scheme is "http" or "https" &&
@@ -153,7 +153,7 @@ if (Uri.TryCreate(galagoWebOrigin, UriKind.Absolute, out var galagoWebUri) &&
         ["Gateway:HealthChecks:galago-web"] = galagoWebUri.GetLeftPart(UriPartial.Authority)
     });
 }
-// Website probes are fixed to their deployment environment; no caller-supplied URL.
+// ERP is environment-specific; Pangolin is a production-only public website. No caller-supplied URL.
 var monitorEnvironment = builder.Configuration["DHOLE_MONITOR_ENVIRONMENT"];
 var isProductionMonitor = monitorEnvironment == "dhole";
 foreach (var (key, origin) in new[]
@@ -161,7 +161,7 @@ foreach (var (key, origin) in new[]
     ("web", builder.Configuration["DHOLE_MONITOR_ERP_ORIGIN"] ??
         (isProductionMonitor ? "https://sistema.logisticacastrofallas.com" : "https://dhole.customcodecr.com")),
     ("pangolin-web", builder.Configuration["DHOLE_MONITOR_PANGOLIN_ORIGIN"] ??
-        (isProductionMonitor ? "https://www.logisticacastrofallas.com" : "")),
+        (isProductionMonitor ? "https://logisticacastrofallas.com" : "")),
 })
 {
     if (Uri.TryCreate(origin, UriKind.Absolute, out var uri) &&

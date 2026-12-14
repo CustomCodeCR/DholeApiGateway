@@ -1,3 +1,7 @@
+## [2.14.51] - 2026-12-13
+
+- Align public Pangolin origin and explicit monitoring configuration; retain anonymous GET-only website checks and isolated API routing. CI/staging pending.
+
 ## [2.14.50] - 2026-12-13
 
 - Record sanitized upstream authorization failure status, preserve trace IDs and explicit session/system authorization outcomes, and synchronize the candidate service version registry for uniform 128 KiB request header support. No authorization bypass. CI/staging pending.

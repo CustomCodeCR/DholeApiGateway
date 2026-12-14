@@ -1,3 +1,7 @@
+## [2.14.52] - 2026-12-14
+
+- Synchronize the registry with the 7.0.31 worker-readiness release. Keep the authenticated, environment-bound Observer snapshot API and all existing REST/realtime routes unchanged; worker evidence is delivered through the existing snapshot. CI/staging pending.
+
 ## [2.14.51] - 2026-12-13
 
 - Align public Pangolin origin and explicit monitoring configuration; retain anonymous GET-only website checks and isolated API routing. CI/staging pending.

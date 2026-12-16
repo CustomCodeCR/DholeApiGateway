@@ -1,146 +1,146 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.0.31",
-  "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
+  "ecosystemVersion": "7.9.5",
+  "releaseId": "DH-20261215-PRODUCTION-RECOVERY-795",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "2.14.52",
+      "version": "2.14.53",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
       "key": "auth",
       "component": "DholeAuthService",
-      "version": "3.50.3",
+      "version": "3.51.1",
       "repository": "CustomCodeCR/DholeAuthService"
     },
     {
       "key": "crm",
       "component": "DholeCRMService",
-      "version": "2.3.4",
+      "version": "2.3.7",
       "repository": "CustomCodeCR/DholeCRMService"
     },
     {
       "key": "operations",
       "component": "DholeOperationsService",
-      "version": "1.4.3",
+      "version": "1.11.1",
       "repository": "CustomCodeCR/DholeOperationsService"
     },
     {
       "key": "config",
       "component": "DholeConfigService",
-      "version": "2.1.3",
+      "version": "2.1.6",
       "repository": "CustomCodeCR/DholeConfigService"
     },
     {
       "key": "auditlogs",
       "component": "DholeAuditLogsService",
-      "version": "2.1.3",
+      "version": "2.1.4",
       "repository": "CustomCodeCR/DholeAuditLogsService"
     },
     {
       "key": "pricing",
       "component": "DholePricingService",
-      "version": "4.0.5",
+      "version": "4.2.3",
       "repository": "CustomCodeCR/DholePricingService"
     },
     {
       "key": "dataExtraction",
       "component": "DholeDataExtractionService",
-      "version": "5.0.3",
+      "version": "5.0.4",
       "repository": "CustomCodeCR/DholeDataExtractionService"
     },
     {
       "key": "ai",
       "component": "DholeAIService",
-      "version": "5.0.3",
+      "version": "5.0.4",
       "repository": "CustomCodeCR/DholeAIService"
     },
     {
       "key": "agent",
       "component": "DholeAgentService",
-      "version": "2.4.4",
+      "version": "2.4.5",
       "repository": "CustomCodeCR/DholeAgentService"
     },
     {
       "key": "dynamics-connector",
       "component": "DholeDynamicsConnectorService",
-      "version": "5.0.4",
+      "version": "5.0.5",
       "repository": "CustomCodeCR/DholeDynamicsConnectorService"
     },
     {
       "key": "reports",
       "component": "DholeReportsService",
-      "version": "5.0.5",
+      "version": "5.0.7",
       "repository": "CustomCodeCR/DholeReportsService"
     },
     {
       "key": "notifications",
       "component": "DholeNotificationsService",
-      "version": "2.1.3",
+      "version": "2.1.4",
       "repository": "CustomCodeCR/DholeNotificationsService"
     },
     {
       "key": "storage",
       "component": "DholeStorageService",
-      "version": "3.0.3",
+      "version": "3.0.4",
       "repository": "CustomCodeCR/DholeStorageService"
     },
     {
       "key": "content",
       "component": "DholeContentService",
-      "version": "4.0.3",
+      "version": "4.0.4",
       "repository": "CustomCodeCR/DholeContentService"
     },
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "7.0.31",
+      "version": "7.9.5",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "7.0.31",
+      "version": "7.9.5",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {
       "key": "analytics",
       "component": "DholeAnalyticsService",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "repository": "CustomCodeCR/DholeAnalyticsService"
     },
     {
       "key": "courier",
       "component": "GalagoCourierService",
-      "version": "1.0.2",
+      "version": "1.0.4",
       "repository": "CustomCodeCR/GalagoCourierService"
     },
     {
       "key": "galago-web",
       "component": "GalagoWeb",
-      "version": "1.1.3",
+      "version": "1.1.4",
       "repository": "CustomCodeCR/GalagoWeb"
     },
     {
       "key": "courier-workers",
       "component": "GalagoCourierWorkers",
-      "version": "1.0.2",
+      "version": "1.0.4",
       "repository": "CustomCodeCR/GalagoCourierService"
     },
     {
       "key": "integrations",
       "component": "DholeIntegrationsService",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "repository": "CustomCodeCR/DholeIntegrationsService"
     },
     {
       "key": "integrations-workers",
       "component": "DholeIntegrationsService",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "repository": "CustomCodeCR/DholeIntegrationsService"
     }
   ]

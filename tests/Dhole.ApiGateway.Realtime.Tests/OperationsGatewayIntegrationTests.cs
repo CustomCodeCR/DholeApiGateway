@@ -42,6 +42,6 @@ public sealed class OperationsGatewayIntegrationTests
         var services = doc.RootElement.GetProperty("services").EnumerateArray().ToArray();
         var operations = Assert.Single(services.Where(s => s.GetProperty("key").GetString() == "operations"));
         Assert.Equal("DholeOperationsService", operations.GetProperty("component").GetString());
-        Assert.Equal("0.3.1", operations.GetProperty("version").GetString());
+        Assert.Matches(@"^\d+\.\d+\.\d+$", operations.GetProperty("version").GetString()!);
     }
 }

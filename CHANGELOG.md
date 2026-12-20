@@ -1,3 +1,8 @@
+## [2.14.54] - 2026-12-20
+
+- Fase 4: sincroniza Storage 3.2.0 y prueba el proxy de consulta y preparación documental.
+- Regresión de proxy REST de mercancías y comparación comercial; conserva autenticación, versión y estado HTTP de Operations.
+
 ## [2.14.53] - 2026-12-15
 
 - Align component and native build metadata with coordinated Dhole 7.9.5 recovery; preserve existing application behavior and require CI/staging before production promotion. Synchronize the service-version registry with all 21 release components.

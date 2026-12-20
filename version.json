@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeApiGateway",
-  "version": "2.14.53",
-  "ecosystemVersion": "7.9.5",
-  "releaseId": "DH-20261215-PRODUCTION-RECOVERY-795",
+  "version": "2.14.54",
+  "ecosystemVersion": "7.22.0",
+  "releaseId": "DH-20261220-CARGO-DETAIL-7220",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261215-PRODUCTION-RECOVERY-795"
+  "businessReleaseId": "DH-20261220-CARGO-DETAIL-7220"
 }

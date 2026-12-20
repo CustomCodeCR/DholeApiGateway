@@ -11,6 +11,8 @@ namespace Dhole.ApiGateway.Realtime.Tests;
 public sealed class CargoGatewayProxyTests
 {
     [Theory]
+    [InlineData("GET","documents/v2/cargo-snapshots",200)]
+    [InlineData("POST","documents/v2/cargo-snapshots",409)]
     [InlineData("GET","cargo-detail/",200)]
     [InlineData("PUT","cargo-detail/",409)]
     [InlineData("GET","commercial/comparison",200)]

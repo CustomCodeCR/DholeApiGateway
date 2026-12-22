@@ -48,6 +48,32 @@ public sealed class CargoGatewayProxyTests
         Assert.Equal("Bearer test-fixture",handler.Authorization);
         if (method!="GET") Assert.Equal(body,handler.Body);
     }
+    [Fact]
+    public async Task PublicGatewayRejectsInternalScheduleCredentialAndProxiesOperationalPatch()
+    {
+        const string path = "/api/operations/consolidation-itineraries/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa/dates";
+        using var handler = new CaptureHandler(200);
+        using var client = new HttpClient(handler);
+        var proxy = new GatewayProxyMiddleware(_ => throw new InvalidOperationException("Unrouted"),
+            new Factory(client), Options.Create(new GatewayOptions { Routes = [new GatewayRoute {
+                Prefix = "/api/operations", Destination = "http://operations-api:8080", StripPrefix = false }] }),
+            NullLogger<GatewayProxyMiddleware>.Instance);
+        var denied = new DefaultHttpContext();
+        denied.Request.Path = path;
+        denied.Request.Method = "PATCH";
+        denied.Request.Headers["X-Dhole-Operations-Schedule-Key"] = "untrusted";
+        await proxy.InvokeAsync(denied);
+        Assert.Equal(403, denied.Response.StatusCode);
+        Assert.Null(handler.Target);
+        var allowed = new DefaultHttpContext();
+        allowed.Request.Path = path;
+        allowed.Request.Method = "PATCH";
+        allowed.Request.Headers.Authorization = "Bearer test-fixture";
+        allowed.Response.Body = new MemoryStream();
+        await proxy.InvokeAsync(allowed);
+        Assert.Equal(200, allowed.Response.StatusCode);
+        Assert.Equal("http://operations-api:8080" + path, handler.Target);
+    }
     private sealed class Factory(HttpClient client):IHttpClientFactory
     { public HttpClient CreateClient(string name)=>client; }
     private sealed class CaptureHandler(int status):HttpMessageHandler

@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.22.0",
-  "releaseId": "DH-20261220-CARGO-DETAIL-7220",
+  "ecosystemVersion": "7.24.3",
+  "releaseId": "DH-20261221-OPS-ITINERARY-SCOPE-DECOUPLING-7243",
   "source": "DholeSystem/release-manifest.json",
   "services": [
     {
       "key": "gateway",
       "component": "DholeApiGateway",
-      "version": "2.14.54",
+      "version": "2.14.55",
       "repository": "CustomCodeCR/DholeApiGateway"
     },
     {
       "key": "auth",
       "component": "DholeAuthService",
-      "version": "3.57.0",
+      "version": "3.58.2",
       "repository": "CustomCodeCR/DholeAuthService"
     },
     {
       "key": "crm",
       "component": "DholeCRMService",
-      "version": "2.3.12",
+      "version": "2.4.0",
       "repository": "CustomCodeCR/DholeCRMService"
     },
     {
       "key": "operations",
       "component": "DholeOperationsService",
-      "version": "1.22.0",
+      "version": "1.23.3",
       "repository": "CustomCodeCR/DholeOperationsService"
     },
     {
@@ -44,7 +44,7 @@
     {
       "key": "pricing",
       "component": "DholePricingService",
-      "version": "4.4.0",
+      "version": "4.4.5",
       "repository": "CustomCodeCR/DholePricingService"
     },
     {
@@ -98,13 +98,13 @@
     {
       "key": "web",
       "component": "DholeWeb",
-      "version": "7.22.0",
+      "version": "7.24.3",
       "repository": "CustomCodeCR/DholeWeb"
     },
     {
       "key": "system",
       "component": "DholeSystem",
-      "version": "7.22.0",
+      "version": "7.24.3",
       "repository": "CustomCodeCR/DholeSystem"
     },
     {

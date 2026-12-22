@@ -1,3 +1,7 @@
+## [2.14.55] - 2026-12-21 (candidato)
+
+- Rechazar la credencial interna de itinerarios en el Gateway público; conservar el proxy de solicitudes operativas autenticadas.
+
 ## [2.14.54] - 2026-12-20
 
 - Fase 4: sincroniza Storage 3.2.0 y prueba el proxy de consulta y preparación documental.

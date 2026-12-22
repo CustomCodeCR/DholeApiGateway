@@ -38,6 +38,13 @@ public sealed class GatewayProxyMiddleware(
 
     public async Task InvokeAsync(HttpContext context)
     {
+        // The Operations-to-Pricing capability is never a public Gateway credential.
+        if (context.Request.Headers.ContainsKey("X-Dhole-Operations-Schedule-Key"))
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return;
+        }
+
         // CORS middleware runs before this proxy and applies the configured
         // Access-Control-* headers. A preflight must never be forwarded to a
         // downstream microservice; otherwise an unavailable destination turns
